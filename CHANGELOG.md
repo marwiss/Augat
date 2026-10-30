@@ -39,5 +39,6 @@ Versionsnumren följer [semantisk versionshantering](https://semver.org/lang/sv/
   - sidhuvudet rullar med på liggande telefoner.
 - Uppläsning utan lagrade ljudfiler: webbläsarens röst för språket om den finns, annars talsyntesen eSpeak NG som körs i webbläsaren (`vendor/espeak-ng/`, 2 MB). Karaoke följer de upplästa orden exakt. Inspelningar går fortfarande före. Webbplatsen krymper från omkring 600 MB till 89 MB.
 - Strikt säkerhetspolicy (CSP) utan inlineskript.
+- Licens: koden har PolyForm Strict 1.0.0 och appens eget innehåll CC BY-NC-ND 4.0. Bidrag lämnas med villkor som ger upphovsmannen rätt att licensiera dem (se `CONTRIBUTING.md`).
 - GitHub-arbetsflöden för tester, GitHub Pages och releaser.
 - Webbläsardata flyttas automatiskt från de tidigare nycklarna (`havamal.*`, `auga.*`).

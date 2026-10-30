@@ -15,7 +15,7 @@ Du raderar allt genom att rensa webbplatsens data i webbläsaren.
 
 ## När du själv skickar något
 
-Granskningar och inspelningar lämnar bara din enhet om du själv exporterar dem som en fil och skickar filen till projektet. Inspelningarna publiceras då under licensen CC BY-NC-SA 4.0 med ditt namn som uppläsare. Det står också i appen innan du börjar. Mikrofonen används bara i inspelningsläget och bara när du har gett webbläsaren tillåtelse.
+Granskningar och inspelningar lämnar bara din enhet om du själv exporterar dem som en fil och skickar filen till projektet. Inspelningarna publiceras då under licensen CC BY-NC-ND 4.0 med ditt namn som uppläsare, enligt villkoren i CONTRIBUTING.md. Det står också i appen innan du börjar. Mikrofonen används bara i inspelningsläget och bara när du har gett webbläsaren tillåtelse.
 
 ## Uppläsning
 

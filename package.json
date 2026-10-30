@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Augat – read the Poetic Edda stanza by stanza: manuscript, Old Norse, runes and translations in six languages (vanilla JS, SQLite in the browser).",
+  "author": "Martin",
   "license": "SEE LICENSE IN LICENSE.md",
   "type": "module",
   "engines": {
@@ -19,7 +20,6 @@
     "build": "node tools/build-site.mjs",
     "fetch-sources": "node tools/fetch-sources.mjs && node tools/fetch-historical.mjs",
     "parse": "node tools/parse-sources.mjs",
-    "audio": "node tools/gen-audio.mjs",
     "icons": "node tools/make-icons.mjs"
   }
 }

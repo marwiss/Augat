@@ -1,6 +1,10 @@
 # Licens för Augat
 
-Augat får användas, kopieras, ändras och delas fritt för **icke-kommersiella ändamål**, till exempel studier, undervisning, forskning och privat bruk. Kommersiell användning är inte tillåten utan särskilt tillstånd.
+Copyright © 2026 Martin. Alla rättigheter som inte uttryckligen ges nedan förbehålls.
+
+Augat får användas för **icke-kommersiella ändamål**, till exempel studier, undervisning, forskning och privat bruk. Programkoden får inte ändras eller spridas vidare. Appens eget innehåll får delas oförändrat med källangivelse men inte bearbetas. All annan användning, bland annat kommersiell användning och bearbetningar, kräver skriftligt tillstånd från upphovsmannen. Tillstånd begärs i ett ärende (*issue*) i projektets repo.
+
+**Undantag för bidrag.** Du får ändra kod och innehåll i en egen kopia av repot, men bara för att föreslå ändringarna för projektet (i ett ärende eller en pull request). Se [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Appen innehåller också material från andra källor. Det materialet behåller sina egna licenser, se avsnitt 3.
 
@@ -8,7 +12,7 @@ Appen innehåller också material från andra källor. Det materialet behåller 
 
 Gäller `index.html`, `sw.js`, `manifest.webmanifest`, `icon.svg`, `icons/`, `css/`, `js/`, `tools/`, `.github/` och den genererade `standalone/app.js`.
 
-Licens: **PolyForm Noncommercial License 1.0.0**. Hela texten finns i [LICENSE-CODE.txt](LICENSE-CODE.txt).
+Licens: **PolyForm Strict License 1.0.0**. Hela texten finns i [LICENSE-CODE.txt](LICENSE-CODE.txt). Koden får användas för icke-kommersiella ändamål men inte ändras, spridas vidare eller licensieras vidare.
 
 ## 2. Appens eget innehåll
 
@@ -20,17 +24,19 @@ Gäller allt som har tagits fram för appen:
 - de rekonstruerade språkformerna;
 - teman, gruppbeskrivningar, verksbeskrivningar och registret;
 - gränssnittstexterna, uttalsguiden, grammatikkursen och böjningstabellerna;
-- de genererade ljudfilerna i `audio/`.
+- textförberedelsen för talsyntesen (`js/tts.js`).
 
-Licens: **Creative Commons Erkännande–IckeKommersiell–DelaLika 4.0 Internationell (CC BY-NC-SA 4.0)**, <https://creativecommons.org/licenses/by-nc-sa/4.0/deed.sv>.
+Licens: **Creative Commons Erkännande–IckeKommersiell–IngaBearbetningar 4.0 Internationell (CC BY-NC-ND 4.0)**, <https://creativecommons.org/licenses/by-nc-nd/4.0/deed.sv>. Innehållet får kopieras och delas oförändrat för icke-kommersiella ändamål, med källangivelse, men inte bearbetas.
 
 Ange som upphov: *Augat (AI-utkast, Claude)*.
 
-**Inspelningar** som uppläsare skickar in publiceras under samma licens, med uppläsarens namn som upphov (”inläst av …” i appen och tabellen `recording` i databasen).
+**Databasen som helhet** är dessutom skyddad som katalog enligt 49 § upphovsrättslagen. Det gäller även de delar som var för sig saknar upphovsrättsligt skydd.
+
+**Inspelningar och granskningar** som skickas in publiceras under samma licens, med bidragsgivarens namn (”inläst av …” i appen och tabellen `recording` i databasen). Bidragsgivaren ger samtidigt upphovsmannen rätt att använda, bearbeta och licensiera bidraget, även kommersiellt, se [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 3. Material under andra villkor
 
-Följande delar omfattas inte av punkt 1 och 2. De får användas enligt sina egna villkor. Ett förbud mot kommersiell användning kan inte läggas på dem, eftersom texter i public domain är fria och ShareAlike-licenser inte tillåter ytterligare begränsningar.
+Följande delar omfattas inte av punkt 1 och 2. De får användas enligt sina egna villkor. Begränsningarna i punkt 1 och 2 kan inte läggas på dem, eftersom texter i public domain är fria och ShareAlike-licenser och GPL inte tillåter ytterligare begränsningar.
 
 | Material | Villkor |
 |---|---|
@@ -42,7 +48,7 @@ Följande delar omfattas inte av punkt 1 och 2. De får användas enligt sina eg
 | Runsvenska ordpar ur Samnordisk runtextdatabas (Uppsala universitet) | ODbL 1.0 / DbCL 1.0. Databasen anges vid namn med länk på sidan Källor |
 | Zoëgas *Concise Dictionary of Old Icelandic* 1910 | Public domain; digitaliseringen MIT (stscoundrel/old-icelandic-dictionary-py) |
 | Bibliotek och typsnitt i `vendor/` (sql.js, Junicode, Noto Serif, Noto Sans Runic) | MIT respektive SIL OFL 1.1, se licensfilerna i respektive mapp och `vendor/README.md` |
-| Talsyntesen espeak-ng i `vendor/espeak-ng/` (Emscripten-port av Echogarden-projektet) | GNU GPL 3.0 (`vendor/espeak-ng/COPYING`); körs som ett eget program i en web worker och får bara text från appen |
+| Talsyntesen espeak-ng i `vendor/espeak-ng/` (Emscripten-port av Echogarden-projektet) | GNU GPL 3.0 (`vendor/espeak-ng/COPYING`); körs som ett eget program i en web worker och får bara text från appen. Källkoden anges i `vendor/espeak-ng/README.md` |
 
 **Databasen.** `db/augat.sqlite`, textexporten `db/innehall.sql` och den fristående `standalone/data.js` innehåller material av alla dessa slag. Varje textlager i databasen anger sin källa (tabellen `source`, med licens), och appen visar källa och licens vid varje lager och på sidan **Källor**. Den som återanvänder delar av databasen ska följa villkoren för de delar som används. Delar som härrör från Wiktionary eller Wikiheimild ska delas vidare under CC BY-SA 4.0, och data ur Rundata under ODbL.
 
@@ -52,9 +58,10 @@ Följande delar omfattas inte av punkt 1 och 2. De får användas enligt sina eg
 
 ## English summary
 
-Augat may be used, copied, modified and shared for **non-commercial purposes**.
-- **Code:** PolyForm Noncommercial License 1.0.0, see [LICENSE-CODE.txt](LICENSE-CODE.txt).
-- **Content created for the app:** CC BY-NC-SA 4.0, attributed as *Augat (AI-utkast, Claude)*. This covers glosses, translations, explanations, reconstructions, interface texts and the text preparation for speech synthesis. Contributed recordings are published under the same licence, credited to the reader.
+Copyright © 2026 Martin. All rights not expressly granted are reserved. Augat may be used for **non-commercial purposes**. Commercial use and adaptations require written permission.
+- **Code:** PolyForm Strict License 1.0.0, see [LICENSE-CODE.txt](LICENSE-CODE.txt). Non-commercial use only; no changes and no redistribution.
+- **Content created for the app:** CC BY-NC-ND 4.0, attributed as *Augat (AI-utkast, Claude)*. It may be shared unchanged for non-commercial purposes, but not adapted. This covers glosses, translations, explanations, reconstructions, interface texts and the text preparation for speech synthesis. The database as a whole is also protected as a catalogue under Swedish copyright law (section 49).
+- **Contributions:** recordings and reviews are published under the same licence, credited to the contributor. Contributors grant the author the right to use, adapt and license them, including commercially.
 - **Third-party material:** keeps its own terms, as listed in section 3:
   - public domain;
   - CC BY-SA 4.0;
@@ -64,4 +71,4 @@ Augat may be used, copied, modified and shared for **non-commercial purposes**.
   - OFL;
   - GPL 3.0 (the speech synthesizer espeak-ng, which runs as a separate program in a web worker).
 
-  A non-commercial restriction cannot be imposed on that material. The database records the source and licence of every text layer.
+  The restrictions above cannot be imposed on that material. The database records the source and licence of every text layer.

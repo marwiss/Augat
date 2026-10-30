@@ -15,6 +15,9 @@ import { ROOT } from './lib/paths.mjs';
 const pkg = process.argv[2];
 if (!pkg) throw new Error('Ange katalogen med det uppackade npm-paketet.');
 const version = JSON.parse(readFileSync(join(pkg, 'package.json'), 'utf8')).version;
+// Byggrepots commit per version (gitHead i npm-registret), så att GPL-källkoden kan anges exakt.
+const COMMITS = { '0.3.5': 'ea36b43595facf07f1c5dc487b9f0de3340c1b5e' };
+const buildSrc = `https://github.com/echogarden-project/espeak-ng-emscripten${COMMITS[version] ? `/tree/${COMMITS[version]}` : ''}`;
 const js = readFileSync(join(pkg, 'espeak-ng.js'), 'utf8');
 const data = readFileSync(join(pkg, 'espeak-ng.data'));
 
@@ -59,8 +62,13 @@ Talsyntesen [eSpeak NG](https://github.com/espeak-ng/espeak-ng), kompilerad till
 [Echogarden-projektet](https://github.com/echogarden-project/espeak-ng-emscripten)
 (npm-paketet \`@echogarden/espeak-ng-emscripten\` ${version}). Licens: GNU GPL 3.0 (\`COPYING\`).
 
-Källkoden finns på https://github.com/echogarden-project/espeak-ng (grenen \`fork\`) och
-https://github.com/espeak-ng/espeak-ng.
+Motsvarande källkod (GPL 3.0, avsnitt 6):
+- byggskripten för exakt denna version: ${buildSrc};
+- espeak-ng i Echogardens version: https://github.com/echogarden-project/espeak-ng (grenen \`fork\`);
+- originalet: https://github.com/espeak-ng/espeak-ng;
+- npm-paketet som filerna kommer från: https://registry.npmjs.org/@echogarden/espeak-ng-emscripten/-/espeak-ng-emscripten-${version}.tgz.
+
+Källkoden skickas också på begäran till den som har fått filerna från Augat.
 
 Ändringar mot paketet (gjorda av \`tools/vendor-espeak.mjs\`):
 - \`espeak-ng.data\` innehåller bara fonemdata, ordlistor och röstfiler för isländska, svenska, norska,

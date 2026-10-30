@@ -14,7 +14,7 @@ Isländska och färöiska texter behöver särskilt granskas av modersmålstalar
 
 ## Läsa in strofer
 
-Under *Lär dig → Spela in uppläsning* kan du läsa in strofer på fornisländska eller på något av de moderna språken. Exportera inspelningarna som zip och skicka dem till projektet. Inspelningarna publiceras under CC BY-NC-SA 4.0 med ditt namn som uppläsare.
+Under *Lär dig → Spela in uppläsning* kan du läsa in strofer på fornisländska eller på något av de moderna språken. Exportera inspelningarna som zip och skicka dem till projektet. Inspelningarna publiceras under CC BY-NC-ND 4.0 med ditt namn som uppläsare.
 
 ## Rätta innehåll direkt
 
@@ -46,8 +46,15 @@ Allt innehåll ligger i databasen `db/augat.sqlite`. Så här ändrar du det (se
 
 ## Licens för bidrag
 
-Genom att bidra godkänner du att ditt bidrag licensieras som resten av projektet: koden under PolyForm Noncommercial 1.0.0 och innehållet under CC BY-NC-SA 4.0 (se [LICENSE.md](LICENSE.md)).
+Augats kod har licensen PolyForm Strict 1.0.0 och innehållet CC BY-NC-ND 4.0 (se [LICENSE.md](LICENSE.md)). Du får ändra kod och innehåll i en egen kopia, men bara för att föreslå ändringarna för projektet.
+
+När du skickar ett bidrag (kod, innehåll, granskning eller inspelning) gäller följande:
+1. Du intygar att bidraget är ditt eget, eller att du har rätt att lämna det.
+2. Du behåller upphovsrätten till ditt bidrag. Du ger Augats upphovsman, Martin, en evig, oåterkallelig, världsomfattande och avgiftsfri rätt att använda, kopiera, ändra, sprida och licensiera bidraget under vilka villkor som helst, även kommersiellt. Rätten får överlåtas.
+3. Bidraget publiceras i Augat under projektets licenser, med ditt namn där det är tillämpligt (granskare, uppläsare).
+
+Skicka inget bidrag om du inte godtar villkoren.
 
 ---
 
-**In English.** The easiest way to help is to review the AI drafts in the app (*Lär dig → Granska AI-utkasten*) and send the exported TSV file, for example in a GitHub issue. Native speakers of Icelandic and Faroese are especially welcome. Content can also be edited as text with `tools/export-stanzas.mjs` / `tools/import-stanzas.mjs`; see [docs/utveckling.md](docs/utveckling.md).
+**In English.** The easiest way to help is to review the AI drafts in the app (*Lär dig → Granska AI-utkasten*) and send the exported TSV file, for example in a GitHub issue. Native speakers of Icelandic and Faroese are especially welcome. Content can also be edited as text with `tools/export-stanzas.mjs` / `tools/import-stanzas.mjs`; see [docs/utveckling.md](docs/utveckling.md). By sending a contribution you keep its copyright but grant the author of Augat a perpetual, irrevocable, worldwide, royalty-free and transferable right to use, modify, distribute and license it on any terms, including commercially (see *Licens för bidrag* above).

@@ -68,15 +68,16 @@ Corrections are very welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-Augat may be used, shared and adapted for **non-commercial purposes**. See [LICENSE.md](LICENSE.md):
-- **Code:** PolyForm Noncommercial 1.0.0.
-- **Content made for the app:** CC BY-NC-SA 4.0. Attribute it as *Augat (AI-utkast, Claude)*.
+Copyright © 2026 Martin. Augat may be used for **non-commercial purposes**. Commercial use and adaptations require written permission. See [LICENSE.md](LICENSE.md):
+- **Code:** PolyForm Strict 1.0.0. No changes and no redistribution.
+- **Content made for the app:** CC BY-NC-ND 4.0. It may be shared unchanged with attribution, as *Augat (AI-utkast, Claude)*, but not adapted.
+- **Contributions:** see [CONTRIBUTING.md](CONTRIBUTING.md) for the contributor terms.
 - **Third-party material keeps its own terms:**
   - public-domain editions and translations;
   - Wikisource/Wiktionary material under CC BY-SA 4.0;
   - Söderwall under CC BY 4.0;
   - Rundata under ODbL/DbCL;
-  - the libraries and fonts in `vendor/`.
+  - the libraries and fonts in `vendor/`, including the speech synthesizer espeak-ng under GPL 3.0.
 
 ---
 
