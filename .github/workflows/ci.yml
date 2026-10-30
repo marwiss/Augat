@@ -1,0 +1,19 @@
+# Kontroll vid varje ändring: tester, täckningsrapport och att webbplatsen går att bygga.
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Tester (moduler, databasens regler och innehåll)
+        run: node --test tools/test.mjs
+      - name: Täckningsrapport
+        run: node tools/validate.mjs
+      - name: Bygg webbplatsen
+        run: node tools/build-site.mjs

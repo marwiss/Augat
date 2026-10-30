@@ -1,0 +1,18 @@
+# Nedladdade källor (hämtas med tools/fetch-sources.mjs och tools/fetch-historical.mjs)
+sources/
+
+# Databasens säkerhetskopior (skapas automatiskt av verktygen; db/augat.sqlite och db/innehall.sql versionshanteras)
+db/backup/
+
+# Byggda filer (tools/build-site.mjs, tools/build-standalone.mjs)
+dist/
+standalone/
+
+# Lokala inställningar och systemfiler
+node_modules/
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

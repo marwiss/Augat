@@ -1,0 +1,43 @@
+# Ändringslogg
+
+Versionsnumren följer [semantisk versionshantering](https://semver.org/lang/sv/). Versionen står i `package.json` och `js/app-info.js`.
+
+## 1.0.0 – första publicerade versionen
+
+**Innehåll**
+- Sju eddadikter:
+  - Völuspá, Hávamál, Vafþrúðnismál, Grímnismál, Lokasenna, Þrymskviða och Sigrdrífumál.
+  - Sigrdrífumál är fullständig: efter luckan i Codex Regius följer texten de senare pappershandskrifterna.
+- Lager per strof:
+  - manuskriptbild och diplomatarisk text;
+  - normaliserad fornisländska (Finnur Jónsson 1932), runor, uttal, versmått och modern isländska;
+  - ord för ord, bokstavlig betydelse, rad för rad, förklaring och textkritik på svenska, danska, norska, engelska och färöiska;
+  - klassiska översättningar;
+  - rekonstruerade historiska språkformer.
+- Talaren i dialogdikterna visas i strofvyn och länkar till registret.
+- Ordbok med omkring 2 200 uppslagsord: släktord, sammansatta ord, homonymer, stavningsvarianter och Zoëgas artiklar.
+  - Böjningstabell för alla böjliga ord (substantiv, namn, verb, adjektiv, pronomen, räkneord och artikel), med en exempelrad ur texterna för varje belagd form.
+  - Lista över de 1 000 vanligaste orden.
+- Register över personer och platser i alla sju dikterna, 202 teman, strofgrupper med beskrivningar, sökning och lärverktyg.
+- Manuskriptbild och diplomatarisk text (efter faksimilutgåvan 1891) för alla strofer som finns i Codex Regius.
+
+**Teknik**
+- Appen heter **Augat** (fornnordiska 'ögat') och har en ny ikon: Odens öga på botten av Mimes brunn.
+- All information ligger i databasen `db/augat.sqlite`, även gränssnittstexter, lagerförval och uttalsguide. Schemat ändras med migreringar (`tools/upgrade-db.mjs`).
+- Nya verktyg:
+  - `export-stanzas.mjs` och `import-stanzas.mjs`: strofer, glosor och lager som redigerbar text;
+  - `build-site.mjs`: den publicerbara webbplatsen;
+  - `serve.mjs`: utvecklingsserver;
+  - `make-icons.mjs`: appens ikoner.
+- Anpassad för mobiler och surfplattor:
+  - kompakt sidhuvud med en meny som rullas i sidled;
+  - tryckytor på minst 44 px och formulärfält som inte zoomar;
+  - marginaler för skärmar med skåra;
+  - svep mellan stroferna;
+  - tooltip som öppnas med ett tryck;
+  - manuskriptvisare och uttalsguide anpassade för smala skärmar;
+  - sidhuvudet rullar med på liggande telefoner.
+- Uppläsning utan lagrade ljudfiler: webbläsarens röst för språket om den finns, annars talsyntesen eSpeak NG som körs i webbläsaren (`vendor/espeak-ng/`, 2 MB). Karaoke följer de upplästa orden exakt. Inspelningar går fortfarande före. Webbplatsen krymper från omkring 600 MB till 89 MB.
+- Strikt säkerhetspolicy (CSP) utan inlineskript.
+- GitHub-arbetsflöden för tester, GitHub Pages och releaser.
+- Webbläsardata flyttas automatiskt från de tidigare nycklarna (`havamal.*`, `auga.*`).

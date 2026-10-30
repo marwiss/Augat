@@ -1,0 +1,15 @@
+# Textfiler med LF-radslut på alla system.
+* text=auto eol=lf
+
+# Binära filer
+*.sqlite binary
+*.wasm binary
+*.woff2 binary
+*.jpg binary
+*.png binary
+*.mp3 binary
+*.zip binary
+
+# Genererade filer räknas inte som projektets kod i GitHubs språkstatistik.
+db/innehall.sql linguist-generated
+vendor/** linguist-vendored

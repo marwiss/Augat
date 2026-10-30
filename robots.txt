@@ -1,0 +1,3 @@
+# Alla sidor får indexeras. Appen samlar inte in några uppgifter om besökarna.
+User-agent: *
+Allow: /

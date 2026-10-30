@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Augat</title>
+  <!-- Augat (ögat): Odens uttagna öga, som ligger på botten av Mimes brunn. Svartvitt; själva brunnen syns inte. -->
+  <!-- Skuggan under ögat visar att det vilar på botten. -->
+  <ellipse cx="33" cy="54.5" rx="19" ry="3.6" fill="#000"/>
+  <!-- Synnerven, som en kort svans bakom ögongloben. -->
+  <path d="M17.5 41 C12 44.5 9.5 48.5 12.5 51.5" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Ögongloben, iris och en ljusreflex; blicken uppåt, mot brunnens öppning. -->
+  <circle cx="33" cy="31" r="19.5" fill="#fff" stroke="#000" stroke-width="3.2"/>
+  <circle cx="37.5" cy="25.5" r="8.4" fill="#000"/>
+  <circle cx="40.2" cy="22.8" r="2.4" fill="#fff"/>
+</svg>

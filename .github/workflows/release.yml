@@ -1,0 +1,22 @@
+# Vid en versionstagg (v1.0.0 …): bygger webbplatsen och lägger den som zip-fil i en GitHub-release.
+# Zip-filen fungerar uppackad direkt från disken (index.html) och kan laddas upp till valfri webbserver.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tools/test.mjs
+      - run: node tools/build-site.mjs
+      - run: cd dist && zip -qr "../augat-${GITHUB_REF_NAME}.zip" .
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: augat-${{ github.ref_name }}.zip

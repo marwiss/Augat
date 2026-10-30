@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Augat</title>
+  <meta name="description" data-i18n-attr="content:app.description" content="Läs Poetiska Eddan strof för strof: manuskript, fornisländska, runor och översättningar på sex språk.">
+  <meta name="theme-color" content="#1b1916">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/stanza.css">
+  <script src="vendor/sql.js/sql-wasm.js"></script>
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="ui.skip">Hoppa till innehållet</a>
+  <header class="top">
+    <a class="brand" href="#/"><img class="brand-icon" src="icon.svg" alt="" width="28" height="28"> <span>Augat</span></a>
+    <nav class="top-nav" aria-label="Huvudmeny" data-i18n-attr="aria-label:ui.mainMenu">
+      <a href="#/" data-nav="read" data-i18n="nav.read">Bibliotek</a>
+      <a href="#/tema" data-nav="themes" data-i18n="nav.themes">Teman</a>
+      <a href="#/sok" data-nav="search" data-i18n="nav.search">Sök</a>
+      <a href="#/ord" data-nav="lexicon" data-i18n="nav.lexicon">Ordbok</a>
+      <a href="#/register" data-nav="register" data-i18n="nav.register">Register</a>
+      <a href="#/lar" data-nav="learn" data-i18n="nav.learn">Lär dig</a>
+      <a href="#/kallor" data-nav="sources" data-i18n="nav.sources">Källor</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="loading" class="loading">
+      <p data-i18n="ui.loading">Öppnar databasen …</p>
+      <progress max="1" value="0"></progress>
+    </div>
+  </main>
+</body>
+</html>
