@@ -11,22 +11,24 @@ node tools/serve.mjs 8000 dist    # prova den byggda webbplatsen lokalt
 ```
 
 `dist/` innehåller bara det som webbläsaren behöver, plus licensfilerna. Verktygen, råkällorna (`sources/`), säkerhetskopiorna och textexporten tas inte med. Dessutom skrivs:
-- `.htaccess`, för Apache: filtyper, komprimering, cachning och säkerhetshuvuden;
-- `.nojekyll`, för GitHub Pages.
+- `.htaccess`, för Apache: filtyper, komprimering, cachning och säkerhetshuvuden.
 
 Webbplatsen fungerar i en underkatalog (t.ex. `https://exempel.se/augat/`), eftersom alla adresser är relativa. Uppackad på en dator fungerar den också direkt från disken (`index.html`).
 
 ## GitHub
 
-Förrådet har tre arbetsflöden i `.github/workflows/`:
+GitHub används för att förvara källkoden, för samarbete (ärenden och pull requests) och för nedladdning. Webbplatsen publiceras inte där, utan på en egen server (se nedan).
+
+Förrådet har två arbetsflöden i `.github/workflows/`:
 
 | Arbetsflöde | När | Vad |
 |---|---|---|
 | `ci.yml` | varje push och pull request | tester, täckningsrapport, bygge av webbplatsen |
-| `pages.yml` | push till `main` | bygger och publicerar på GitHub Pages |
 | `release.yml` | versionstagg `v*` | bygger och lägger `augat-<version>.zip` i en GitHub-release |
 
-**GitHub Pages:** slå på det under *Settings → Pages → Source: GitHub Actions*. GitHub Pages tillåter högst 1 GB per webbplats, och `build-site.mjs` varnar om dist/ blir större. Talsyntesen görs i webbläsaren, så bara inspelningar lagras som ljudfiler; webbplatsen är därför liten (under 100 MB).
+**Nedladdning:** zip-filen i en release innehåller hela den byggda webbplatsen. Packa upp den och öppna `index.html` direkt i webbläsaren, så fungerar appen utan server och utan nät. Uppläsning med eSpeak NG kräver en webbserver (t.ex. `node tools/serve.mjs`); från disken används bara webbläsarens egna röster.
+
+**Storlek:** talsyntesen görs i webbläsaren, så bara inspelningar lagras som ljudfiler. Webbplatsen är därför liten (under 100 MB). `build-site.mjs` varnar om dist/ blir större än 250 MB, som är gränsen för t.ex. gratisnivån av Azure Static Web Apps.
 
 **Versioner:** höj `version` i både `package.json` och `js/app-info.js` (testerna kontrollerar att de stämmer). Höj `CACHE` i `sw.js` när appens filer ändras, så att installerade appar hämtar den nya versionen. Tagga sedan, t.ex. `git tag v1.1.0 && git push --tags`.
 
@@ -116,6 +118,6 @@ Databasen laddas ned i sin helhet vid första besöket och sparas sedan för off
 1. Ändra i databasen med verktygen (se [utveckling.md](utveckling.md)).
 2. Kör `node tools/derive.mjs` och testerna.
 3. Kör `node tools/build-site.mjs`.
-4. Ladda upp dist/, eller pusha till `main` för GitHub Pages.
+4. Ladda upp dist/ till servern.
 
 Användarnas egna data (bokmärken, anteckningar, granskning, inspelningar) ligger i deras webbläsare och påverkas inte.

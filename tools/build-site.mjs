@@ -1,6 +1,6 @@
 // Bygger den publicerbara webbplatsen i dist/: bara de filer som appen behöver i webbläsaren, plus
 // licensfilerna. Verktygen, råkällorna och databasens säkerhetskopior och textexport tas inte med.
-// dist/ kan laddas upp som den är till valfri statisk webbserver (eller GitHub Pages) och fungerar
+// dist/ kan laddas upp som den är till valfri statisk webbserver och fungerar
 // också uppackad lokalt: index.html öppnad direkt från disken använder den fristående varianten.
 // Användning: node tools/build-site.mjs        (prova: node tools/serve.mjs 8000 dist)
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -14,7 +14,7 @@ const PUBLIC = [
   'index.html', 'sw.js', 'manifest.webmanifest', 'icon.svg', 'robots.txt', 'LICENSE.md', 'LICENSE-CODE.txt',
   'icons', 'css', 'js', 'vendor', 'img', 'audio', 'standalone', APP.dbFile,
 ];
-const GITHUB_PAGES_LIMIT = 1024 ** 3; // GitHub Pages tillåter högst 1 GB per webbplats
+const SIZE_LIMIT = 250 * 1024 ** 2; // t.ex. Azure Static Web Apps (gratisnivån) tillåter högst 250 MB
 
 // Den fristående varianten (standalone/) byggs först, så att den motsvarar databasen.
 await import('./build-standalone.mjs');
@@ -27,9 +27,6 @@ for (const p of PUBLIC) {
   // Äldre genererade ljudfiler (*.tts.mp3) publiceras inte: talsyntesen görs i webbläsaren.
   cpSync(join(ROOT, p), join(dist, p), { recursive: true, filter: src => !/\.tts\.(mp3|ogg|wav)$/.test(src) });
 }
-
-// GitHub Pages: ingen Jekyll-behandling (filer och kataloger publiceras som de är).
-writeFileSync(join(dist, '.nojekyll'), '');
 
 // Apache: filtyper, komprimering och cachning. (Inställningar för nginx finns i docs/drift.md.)
 writeFileSync(join(dist, '.htaccess'), [
@@ -53,9 +50,9 @@ writeFileSync(join(dist, '.htaccess'), [
   '',
 ].join('\n'));
 
-// Storlek per del, och varning om webbplatsen blir för stor för GitHub Pages.
+// Storlek per del, och varning om webbplatsen blir för stor för ett vanligt statiskt webbhotell.
 const size = p => (statSync(p).isDirectory() ? readdirSync(p).reduce((a, f) => a + size(join(p, f)), 0) : statSync(p).size);
 const mb = n => `${(n / 1048576).toFixed(0)} MB`;
 const total = size(dist);
 console.log(`Byggde dist/ (${mb(total)}): ${PUBLIC.map(p => `${p} ${mb(size(join(dist, p)))}`).filter(s => !s.endsWith(' 0 MB')).join(', ')}`);
-if (total > GITHUB_PAGES_LIMIT) console.warn(`Varning: över ${mb(GITHUB_PAGES_LIMIT)}, gränsen för GitHub Pages.`);
+if (total > SIZE_LIMIT) console.warn(`Varning: över ${mb(SIZE_LIMIT)}, gränsen för många statiska webbhotell (t.ex. Azure Static Web Apps gratisnivå).`);

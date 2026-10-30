@@ -33,6 +33,10 @@ Hover over any word to see its translation, headword, grammatical analysis and c
 - learning tools: flashcards, a grammar course, quizzes, memorising and a pronunciation guide;
 - read-aloud for every layer: the browser's own voice where one exists, otherwise the eSpeak NG synthesizer running in the browser (no stored audio files), and a review mode for the AI drafts.
 
+## Download
+
+Download `augat-<version>.zip` from the latest [release](../../releases), unpack it and open `index.html` in your browser. No installation and no internet connection are needed. Read-aloud with eSpeak NG needs a web server (see below); from disk, only the browser's own voices are used.
+
 ## Quick start
 
 ```sh
@@ -43,7 +47,7 @@ You can also open `index.html` directly in a browser. The tools need **Node 24 o
 
 To publish the site, see [docs/drift.md](docs/drift.md):
 ```sh
-node tools/build-site.mjs     # writes dist/ for any static web server or GitHub Pages
+node tools/build-site.mjs     # writes dist/ for any static web server
 ```
 
 ## Documentation
@@ -51,7 +55,7 @@ node tools/build-site.mjs     # writes dist/ for any static web server or GitHub
 | Document | Contents |
 |---|---|
 | [docs/utveckling.md](docs/utveckling.md) | Developer guide (Swedish): database, tools, adding a poem, the stanza text format, translating the interface |
-| [docs/drift.md](docs/drift.md) | Deployment (Swedish): GitHub Pages, Apache, nginx, security headers, sizes |
+| [docs/drift.md](docs/drift.md) | Deployment (Swedish): GitHub releases, Apache, nginx, security headers, sizes |
 | [docs/integritet.md](docs/integritet.md) | Privacy: no tracking, everything stays in your browser |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to review translations, record readings or contribute code |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
