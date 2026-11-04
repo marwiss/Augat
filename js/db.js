@@ -140,8 +140,8 @@ export function getStanzaList(workId, translationLang = 'sv', layer = 'literal')
 export function getStanza(workId, number, lang = 'sv') {
   const s = one(
     `SELECT s.*, f.name AS folio_name, f.image_path, fe.name AS folio_end_name, fe.image_path AS image_end_path,
-            m.shelfmark, m.name AS manuscript_name, src.title AS image_source, src.url AS image_source_url,
-            src.license AS image_license, m.catalog_url
+            m.shelfmark, m.name AS manuscript_name, src.id AS image_source_id, src.title AS image_source,
+            src.url AS image_source_url, src.license AS image_license
      FROM stanza s
      LEFT JOIN folio f ON f.id = s.folio_id
      LEFT JOIN folio fe ON fe.id = s.folio_end_id

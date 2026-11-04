@@ -139,6 +139,8 @@ function layerCard(stanza, l) {
   // Upphovet i rubriken gäller den här strofens text, t.ex. glosfilen där utgåvan saknar strofen.
   const own = stanza.texts.filter(x => x.lang === l.lang && x.layer === l.layer);
   if (own.length) l = { ...l, credit: [...new Set(own.map(x => x.source_short).filter(Boolean))].join(', ') || null };
+  // Bilden kommer från den handskrift där strofen står, t.ex. en senare avskrift när Codex Regius saknar den.
+  if (l.layer === 'image' && stanza.manuscript_name) l = { ...l, credit: stanza.manuscript_name };
   const head = (...extra) =>
     h('header.layer-head',
       h('h2', layerLabel(l)),
@@ -154,10 +156,8 @@ function layerCard(stanza, l) {
       head(h('span.badge', t('stanza.folio', { shelf: stanza.shelfmark, folio: `${stanza.folio_name}${stanza.folio_end_name ? `–${stanza.folio_end_name}` : ''}` }))),
       manuscriptViewer(pages),
       h('footer.layer-source',
-        t('stanza.imageNote'), h('a', { href: stanza.image_source_url, target: '_blank', rel: 'noopener' }, `${stanza.image_source}`),
-        ` · ${sourceText('facs1891', 'license', stanza.image_license)}`,
-        // Färgbilder av handskriften finns i institutets katalog; de får inte kopieras hit utan tillstånd.
-        stanza.catalog_url && [' · ', h('a', { href: stanza.catalog_url, target: '_blank', rel: 'noopener' }, t('stanza.colorImages'))],
+        t('stanza.imageNote'), h('a', { href: stanza.image_source_url, target: '_blank', rel: 'noopener' }, sourceText(stanza.image_source_id, 'title', stanza.image_source)),
+        ` · ${sourceText(stanza.image_source_id, 'license', stanza.image_license)}`,
       ),
     );
   }

@@ -19,7 +19,7 @@ Augat is a static web app written in plain JavaScript, with no framework and no 
 | Sigrdrífumál | 37 | 〃 (stanzas 29–37 survive only in later paper manuscripts) |
 
 Each stanza can be shown in parallel layers:
-- the manuscript page (Codex Regius, facsimile of 1891);
+- the manuscript page (colour photographs from [handrit.is](https://handrit.is/manuscript/view/en/GKS04-2365): the Codex Regius, and AM 738 4to for the end of Sigrdrífumál);
 - a diplomatic transcription and normalised Old Norse (Finnur Jónsson 1932);
 - runes, IPA, and metre with alliteration;
 - modern Icelandic;
@@ -81,7 +81,8 @@ Copyright © 2026 Martin. Augat may be used for **non-commercial purposes**. Com
   - Wikisource/Wiktionary material under CC BY-SA 4.0;
   - Söderwall under CC BY 4.0;
   - Rundata under ODbL/DbCL;
-  - the libraries and fonts in `vendor/`, including the speech synthesizer espeak-ng under GPL 3.0.
+  - the libraries and fonts in `vendor/`, including the speech synthesizer espeak-ng under GPL 3.0;
+  - the manuscript photographs from handrit.is (Stofnun Árna Magnússonar í íslenskum fræðum), which the institute states are free to use and republish.
 
 ---
 

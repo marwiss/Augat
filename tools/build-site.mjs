@@ -50,6 +50,13 @@ writeFileSync(join(dist, '.htaccess'), [
   '',
 ].join('\n'));
 
+// Azure Static Web Apps: samma filtyper, säkerhetshuvuden och cachning som .htaccess ger Apache.
+writeFileSync(join(dist, 'staticwebapp.config.json'), JSON.stringify({
+  routes: ['img', 'audio', 'icons'].map(d => ({ route: `/${d}/*`, headers: { 'Cache-Control': 'public, max-age=604800' } })),
+  globalHeaders: { 'Cache-Control': 'no-cache', ...SECURITY_HEADERS },
+  mimeTypes: Object.fromEntries(Object.entries(MIME_TYPES).map(([ext, type]) => [ext, type.split(';')[0]])),
+}, null, 2));
+
 // Storlek per del, och varning om webbplatsen blir för stor för ett vanligt statiskt webbhotell.
 const size = p => (statSync(p).isDirectory() ? readdirSync(p).reduce((a, f) => a + size(join(p, f)), 0) : statSync(p).size);
 const mb = n => `${(n / 1048576).toFixed(0)} MB`;

@@ -29,7 +29,7 @@ node tools/export-stanzas.mjs --work <verk> [--stanzas 1-10]   # strofer som red
 node tools/import-stanzas.mjs <fil.txt> [--write]              # för in strofer, uppslagsord och lager
 node tools/export-content.mjs   # alla källtabeller som läsbar SQL -> db/innehall.sql
 node tools/import-content.mjs db/innehall.sql   # ny databas ur schema + export, därefter derive
-node tools/fetch-sources.mjs    # källtexter -> sources/, manuskriptfoton -> img/ (adresserna står i databasen)
+node tools/fetch-sources.mjs    # källtexter -> sources/, manuskriptfoton -> sources/images/ och nedskalade till img/ (kräver ffmpeg; adresserna står i databasen)
 node tools/fetch-historical.mjs # Wiktionary (kaikki.org), Söderwall och Rundata -> sources/
 node tools/parse-sources.mjs [källa …]  # tolka källorna i sources/ -> stanza_text (omnumrerat efter source_map)
 node tools/suggest-gloss.mjs --work <verk> --source <källa> [--write]  # glosförslag ur befintliga glosor
@@ -68,7 +68,7 @@ js/
 css/                          stilmallar
 db/augat.sqlite               databasen (källan för allt innehåll)
 db/innehall.sql               textexport av källtabellerna (export-content.mjs)
-img/<manuskript>/             manuskriptfoton (faksimil 1891, public domain)
+img/<manuskript>/             manuskriptfoton (färgfoton från handrit.is)
 audio/<verk>/                 inspelningar per strof: <NNN>.<språk>.<lager>.mp3 (import-recordings.mjs)
 audio/ord/                    inspelningar av enskilda ord
 vendor/                       tredjepartsbibliotek och typsnitt med licensfiler (inga CDN-anrop)
@@ -229,4 +229,12 @@ Båda fungerar utan server och utan konto. Allt sparas i granskarens eller uppl�
 
 ## Manuskriptbilder
 
-Bilderna i `img/` kommer från faksimilutgåvan 1891 (Wimmer & Finnur Jónsson, public domain, archive.org). Den skannade utgåvans sidor har redan full upplösning (2586 × 3510 bildpunkter) och är svartvita. Färgbilder av högre kvalitet finns hos Árni Magnússon-institutet (handrit.is). Där står ingen licens, och bilderna får inte hämtas automatiskt. Appen länkar därför till handskriftens post på handrit.is (`manuscript.catalog_url`) i stället för att visa dem. Vill man visa färgbilderna i appen bör man be institutet om tillstånd (handrit@handrit.is).
+Bilderna i `img/` är färgfoton av handskriften från handrit.is (Stofnun Árna Magnússonar í íslenskum fræðum), nedskalade till 3000 bildpunkter på längsta sidan. Institutet har meddelat (3 november 2026, svar på en fråga till handrit@handrit.is) att bilderna på handrit.is är fria för alla att använda och återpublicera.
+
+Katalogsidorna på handrit.is skyddas mot automatisk trafik (Cloudflare Turnstile). Bildernas adresser står i institutets öppna katalogdata ([Handrit/Manuscripts](https://github.com/Handrit/Manuscripts), elementet `<facsimile>` i TEI-posten). `fetch-sources.mjs` hämtar dem från bildservern `myndir.handrit.is` med 30 sekunders mellanrum. `folio.photo` är bildens nummer (`<surface n="…">`, där försättsbladen `-FFl` inte används).
+
+Fotona är olika beskurna, så `folio.text_x`, `text_y`, `text_w` och `text_h` anger textytan per blad. Byts bilderna måste textytorna mätas om. `derive.mjs` fördelar sedan stroferna över textytan.
+
+Den diplomatariska avläsningen gjordes efter faksimilutgåvan 1891 (källan `facs1891`, public domain, archive.org). Appen visade tidigare den utgåvans bilder.
+
+Strofer som saknas i Codex Regius kan visas ur en annan handskrift. Lägg då till handskriften i `manuscript` (med egen rad i `source`) och sidorna i `folio`, och ange strofens sida och läge i `stanza_page` (`y0` och `y1` är andel av bildens höjd). En strof över två sidor får två rader. Sigrdrífumál 30–37 visas så ur AM 738 4to.

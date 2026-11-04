@@ -129,9 +129,7 @@ CREATE TABLE manuscript (
   name      TEXT,                              -- Codex Regius
   date      TEXT,
   source_id TEXT REFERENCES source(id),        -- varifrån bilderna kommer
-  image_url TEXT,                              -- adressmall för fotona, {n} = sidindex (folio.photo)
-  catalog_url TEXT,                            -- handskriftens post i en katalog med färgbilder (handrit.is)
-  text_x REAL, text_y REAL, text_w REAL, text_h REAL  -- textytans läge på fotona (andel av bilden)
+  image_url TEXT                               -- adressmall för fotona, {n} = bildens nummer (folio.photo)
 );
 
 CREATE TABLE folio (
@@ -140,9 +138,10 @@ CREATE TABLE folio (
   name          TEXT NOT NULL,                 -- 3r, 3v …
   sort          INTEGER NOT NULL,
   image_path    TEXT NOT NULL,
-  photo         INTEGER,                       -- sidindex i faksimilutgåvan (manuscript.image_url)
+  photo         INTEGER,                       -- bildens nummer i källan (manuscript.image_url)
   other_before  REAL NOT NULL DEFAULT 0,       -- andel av textytan med text som inte finns i appen,
   other_after   REAL NOT NULL DEFAULT 0,       -- före respektive efter appens verk
+  text_x REAL, text_y REAL, text_w REAL, text_h REAL,  -- textytans läge på fotot (andel av bilden)
   UNIQUE (manuscript_id, name)
 );
 
@@ -154,6 +153,15 @@ CREATE TABLE folio_range (
   last     INTEGER NOT NULL,
   sort     INTEGER NOT NULL DEFAULT 1,
   PRIMARY KEY (folio_id, work_id)
+);
+
+-- Strofer som saknas i huvudhandskriften: sidan i en annan handskrift, angiven för hand (y0–y1 = andel av bildens höjd).
+CREATE TABLE stanza_page (
+  work_id  TEXT NOT NULL REFERENCES work(id),
+  number   INTEGER NOT NULL,
+  folio_id INTEGER NOT NULL REFERENCES folio(id),
+  y0 REAL NOT NULL, y1 REAL NOT NULL,
+  PRIMARY KEY (work_id, number, folio_id)
 );
 
 CREATE TABLE stanza (

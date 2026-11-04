@@ -160,6 +160,42 @@ test('databasen: Völuspá har samma lager som Hávamál', { skip: !existsSync(d
   assert.deepEqual(credit.sort(), ['Gjellerup 1895', 'Olaf Hansen 1911']);
 });
 
+test('databasen: alla manuskriptblad har foto och textyta', { skip: !existsSync(dbPath) && 'databasen saknas' }, () => {
+  const db = new DatabaseSync(dbPath, { readOnly: true });
+  const inside = (a, b) => a >= 0 && b <= 1 && b > a;
+  for (const f of db.prepare('SELECT * FROM folio').all()) {
+    assert.ok(existsSync(join(ROOT, f.image_path)), `${f.image_path} saknas`);
+    assert.ok(f.photo != null, `${f.name}: bildnummer saknas`);
+    assert.ok(inside(f.text_x, f.text_x + f.text_w) && inside(f.text_y, f.text_y + f.text_h), `${f.name}: textytan ligger utanför bilden`);
+  }
+  // Strofernas markeringar ligger inom sitt blads textyta.
+  const regions = db.prepare('SELECT f.name, r.y, r.h, f.text_y, f.text_h FROM stanza_region r JOIN folio f ON f.id = r.folio_id').all();
+  assert.ok(regions.length > 0);
+  for (const r of regions) assert.ok(r.y >= r.text_y - 1e-9 && r.y + r.h <= r.text_y + r.text_h + 1e-9, r.name);
+  // Fotona anger källa och villkor, på alla gränssnittsspråk.
+  const ms = db.prepare("SELECT src.license, src.url FROM manuscript m JOIN source src ON src.id = m.source_id WHERE m.id = 'GKS2365'").get();
+  assert.ok(ms.license && ms.url.startsWith('https://handrit.is/'));
+  assert.equal(db.prepare("SELECT count(*) AS n FROM ui_text WHERE key = 'license.handritFree'").get().n, db.prepare('SELECT count(*) AS n FROM ui_language').get().n);
+});
+
+test('databasen: strofer utanför Codex Regius visas ur en annan handskrift', { skip: !existsSync(dbPath) && 'databasen saknas' }, () => {
+  const db = new DatabaseSync(dbPath, { readOnly: true });
+  const rows = db.prepare(
+    `SELECT s.number, m.shelfmark, f.name AS folio, fe.name AS folio_end FROM stanza s
+     JOIN folio f ON f.id = s.folio_id LEFT JOIN folio fe ON fe.id = s.folio_end_id JOIN manuscript m ON m.id = f.manuscript_id
+     WHERE s.work_id = 'sigrdrifumal' AND s.number >= 29 ORDER BY s.number`,
+  ).all();
+  assert.deepEqual(rows.map(r => r.number), [29, 30, 31, 32, 33, 34, 35, 36, 37]);
+  assert.equal(rows[0].shelfmark, 'GKS 2365 4to');
+  assert.ok(rows.slice(1).every(r => r.shelfmark === 'AM 738 4to'));
+  // Strof 35 fortsätter på nästa sida och har en markering på vardera.
+  const s35 = rows.find(r => r.number === 35);
+  assert.deepEqual([s35.folio, s35.folio_end], ['16r', '16v']);
+  assert.equal(db.prepare(
+    "SELECT count(*) AS n FROM stanza_region r JOIN stanza s ON s.id = r.stanza_id WHERE s.work_id = 'sigrdrifumal' AND s.number = 35",
+  ).get().n, 2);
+});
+
 test('runor: kortkvistrunor och äldre futhark', () => {
   assert.equal(toShortTwig('stæin'), 'ᛌᛐᛆᛁᚿ');
   assert.equal(toShortTwig('domʀ'), 'ᛐᚭᛙᛧ');

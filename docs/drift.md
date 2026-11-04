@@ -11,7 +11,8 @@ node tools/serve.mjs 8000 dist    # prova den byggda webbplatsen lokalt
 ```
 
 `dist/` innehåller bara det som webbläsaren behöver, plus licensfilerna. Verktygen, råkällorna (`sources/`), säkerhetskopiorna och textexporten tas inte med. Dessutom skrivs:
-- `.htaccess`, för Apache: filtyper, komprimering, cachning och säkerhetshuvuden.
+- `.htaccess`, för Apache: filtyper, komprimering, cachning och säkerhetshuvuden;
+- `staticwebapp.config.json`, för Azure Static Web Apps: filtyper, cachning och säkerhetshuvuden.
 
 Webbplatsen fungerar i en underkatalog (t.ex. `https://exempel.se/augat/`), eftersom alla adresser är relativa. Uppackad på en dator fungerar den också direkt från disken (`index.html`).
 
@@ -31,6 +32,18 @@ Förrådet har två arbetsflöden i `.github/workflows/`:
 **Storlek:** talsyntesen görs i webbläsaren, så bara inspelningar lagras som ljudfiler. Webbplatsen är därför liten (under 100 MB). `build-site.mjs` varnar om dist/ blir större än 250 MB, som är gränsen för t.ex. gratisnivån av Azure Static Web Apps.
 
 **Versioner:** höj `version` i både `package.json` och `js/app-info.js` (testerna kontrollerar att de stämmer). Höj `CACHE` i `sw.js` när appens filer ändras, så att installerade appar hämtar den nya versionen. Tagga sedan, t.ex. `git tag v1.1.0 && git push --tags`.
+
+## Azure Static Web Apps
+
+Webbplatsen ska så småningom ligga på Azure. `build-site.mjs` skriver redan inställningarna (`dist/staticwebapp.config.json`), men de är ännu inte provade på Azure, så kontrollera säkerhetshuvuden och filtyper efter den första publiceringen.
+
+1. Skapa en Static Web App i Azure-portalen. Gratisnivån räcker: den tillåter 250 MB och webbplatsen är ungefär 115 MB.
+2. Kör `node tools/build-site.mjs`.
+3. Ladda upp `dist/` med distributionsnyckeln från portalen:
+   ```sh
+   npx @azure/static-web-apps-cli deploy dist --env production --deployment-token <nyckel>
+   ```
+   Nyckeln är hemlig och ska inte checkas in.
 
 ## Egen server
 
@@ -107,7 +120,7 @@ add_header Permissions-Policy "camera=(), geolocation=(), microphone=(self)" alw
 |---|---|
 | Databasen (`db/augat.sqlite`) | 15–25 MB (komprimerad ca en tredjedel) |
 | Fristående variant (`standalone/`) | ungefär som databasen |
-| Manuskriptfoton (`img/`) | 10–20 MB |
+| Manuskriptfoton (`img/`) | ca 50 MB (ca 1,6 MB per blad) |
 | Talsyntes (`vendor/espeak-ng/`) | 2 MB, plus 5,5 MB färöisk ordlista som hämtas vid behov |
 | Inspelningar (`audio/`) | efter antal inspelningar, ca 50 kB per strof |
 

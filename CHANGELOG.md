@@ -2,6 +2,13 @@
 
 Versionsnumren följer [semantisk versionshantering](https://semver.org/lang/sv/). Versionen står i `package.json` och `js/app-info.js`.
 
+## 1.1.0 – färgfoton av handskrifterna
+
+- Manuskriptbilderna är nu färgfoton från handrit.is (Stofnun Árna Magnússonar í íslenskum fræðum) i stället för faksimilet från 1891. Institutet har meddelat att bilderna är fria för alla att använda och återpublicera. Strofmarkeringen följer varje blads egen textyta.
+- Sigrdrífumál 30–37, som saknas i Codex Regius, visas ur pappershandskriften AM 738 4to från 1680. Bildlagrets rubrik anger vilken handskrift bilden kommer från.
+- Inställningar för Azure Static Web Apps skrivs av `build-site.mjs` (ännu inte provade på Azure).
+- GitHub-arbetsflödena använder versioner av tilläggen som körs på Node 24.
+
 ## 1.0.0 – första publicerade versionen
 
 **Innehåll**

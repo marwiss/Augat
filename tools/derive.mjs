@@ -272,7 +272,8 @@ transaction(db, () => {
   }
 
   // Blad: strofens första och sista blad ur folio_range. Strofer utan diplomatarisk text i ett verk
-  // som har sådan (t.ex. Völuspá 34, 54 och 65, som bara finns i Hauksbók) kopplas inte till något blad.
+  // som har sådan (t.ex. Völuspá 34, 54 och 65, som bara finns i Hauksbók) kopplas inte till något blad,
+  // om de inte har en sida i en annan handskrift (stanza_page).
   const withDipl = new Set(all("SELECT stanza_id FROM stanza_text WHERE lang = 'non' AND layer = 'dipl'").map(r => r.stanza_id));
   const worksWithDipl = new Set(all("SELECT DISTINCT s.work_id FROM stanza_text t JOIN stanza s ON s.id = t.stanza_id WHERE t.lang = 'non' AND t.layer = 'dipl'").map(r => r.work_id));
   const ranges = all(`SELECT r.*, f.sort AS fsort, f.manuscript_id, f.name FROM folio_range r JOIN folio f ON f.id = r.folio_id ORDER BY f.manuscript_id, f.sort, r.sort`);
@@ -281,6 +282,11 @@ transaction(db, () => {
     for (const s of stanzas) {
       if (worksWithDipl.has(s.work_id) && !withDipl.has(s.id)) continue;
       const f = ranges.filter(r => r.work_id === s.work_id && r.first <= s.number && s.number <= r.last).map(r => r.folio_id);
+      if (f.length) upd.run(f[0], f.length > 1 ? f[f.length - 1] : null, s.id);
+    }
+    const onPage = all('SELECT p.work_id, p.number, p.folio_id FROM stanza_page p JOIN folio f ON f.id = p.folio_id ORDER BY f.sort');
+    for (const s of stanzas) {
+      const f = onPage.filter(p => p.work_id === s.work_id && p.number === s.number).map(p => p.folio_id);
       if (f.length) upd.run(f[0], f.length > 1 ? f[f.length - 1] : null, s.id);
     }
   }
@@ -293,9 +299,9 @@ transaction(db, () => {
     const stanzaId = new Map(stanzas.map(s => [`${s.work_id}:${s.number}`, s.id]));
     const rows = [];
     for (const ms of all('SELECT * FROM manuscript')) {
-      const box = { x: ms.text_x ?? 0.1, y: ms.text_y ?? 0.1, w: ms.text_w ?? 0.8, h: ms.text_h ?? 0.8 };
       const msRanges = ranges.filter(r => r.manuscript_id === ms.id);
       for (const f of all('SELECT * FROM folio WHERE manuscript_id = ? ORDER BY sort', ms.id)) {
+        const box = { x: f.text_x ?? 0.1, y: f.text_y ?? 0.1, w: f.text_w ?? 0.8, h: f.text_h ?? 0.8 };
         const items = [];
         for (const r of msRanges.filter(r => r.folio_id === f.id)) {
           for (let n = r.first; n <= r.last; n++) {
@@ -318,6 +324,10 @@ transaction(db, () => {
           rows.push({ stanza_id: it.sid, folio_id: f.id, x: box.x, y: box.y + box.h * y0, w: box.w, h: box.h * (y1 - y0) });
         }
       }
+    }
+    for (const p of all('SELECT p.*, f.text_x, f.text_w FROM stanza_page p JOIN folio f ON f.id = p.folio_id')) {
+      const sid = stanzaId.get(`${p.work_id}:${p.number}`);
+      if (sid) rows.push({ stanza_id: sid, folio_id: p.folio_id, x: p.text_x, y: p.y0, w: p.text_w, h: p.y1 - p.y0 });
     }
     insert('stanza_region', rows);
   }

@@ -1,11 +1,11 @@
 -- Augat: innehållet (källtabellerna i db/augat.sqlite), skrivet av tools/export-content.mjs.
--- 2026-10-30T22:26:40.054Z
+-- 2026-11-04T12:56:33.552Z
 BEGIN;
 
 -- meta
-INSERT INTO meta (key, value) VALUES ('derived_at', '2026-10-30T18:59:13.088Z');
+INSERT INTO meta (key, value) VALUES ('derived_at', '2026-11-04T12:54:50.620Z');
 INSERT INTO meta (key, value) VALUES ('migrated_from_files', '2026-10-30T09:05:17.558Z');
-INSERT INTO meta (key, value) VALUES ('schema_version', '7');
+INSERT INTO meta (key, value) VALUES ('schema_version', '9');
 
 -- language
 INSERT INTO language (code, name_sv, name_en, speech_lang, is_reconstruction, sort, branch, year) VALUES ('da', 'Danska', 'Danish', 'da-DK', 0, 6, 'modern', NULL);
@@ -78,7 +78,7 @@ INSERT INTO layer_catalog (lang, layer, label_sv, credit, font, computed, sort) 
 INSERT INTO layer_catalog (lang, layer, label_sv, credit, font, computed, sort) VALUES ('no', 'wfw', 'Norska – ord för ord', NULL, 'serif', 1, 310);
 INSERT INTO layer_catalog (lang, layer, label_sv, credit, font, computed, sort) VALUES ('no-old', 'old', 'Fornnorska (rekonstruktion)', NULL, 'medieval', 0, 300);
 INSERT INTO layer_catalog (lang, layer, label_sv, credit, font, computed, sort) VALUES ('non', 'dipl', 'Fornisländska – manuskriptets bokstäver', NULL, 'medieval', 0, 20);
-INSERT INTO layer_catalog (lang, layer, label_sv, credit, font, computed, sort) VALUES ('non', 'image', 'Manuskriptbild (Codex Regius)', NULL, 'serif', 0, 10);
+INSERT INTO layer_catalog (lang, layer, label_sv, credit, font, computed, sort) VALUES ('non', 'image', 'Manuskriptbild', NULL, 'serif', 0, 10);
 INSERT INTO layer_catalog (lang, layer, label_sv, credit, font, computed, sort) VALUES ('non', 'ipa', 'Fornisländska – uttal (IPA)', NULL, 'serif', 1, 45);
 INSERT INTO layer_catalog (lang, layer, label_sv, credit, font, computed, sort) VALUES ('non', 'meter', 'Fornisländska – versmått och stavrim', NULL, 'medieval', 1, 47);
 INSERT INTO layer_catalog (lang, layer, label_sv, credit, font, computed, sort) VALUES ('non', 'norm', 'Fornisländska – normaliserad', NULL, 'medieval', 0, 30);
@@ -173,7 +173,7 @@ INSERT INTO source (id, title, author, year, url, license, short, work_id, file,
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('brate1913-vaf', 'Sämunds Edda', 'Erik Brate', 1913, 'https://sv.wikisource.org/w/index.php?title=S%C3%A4munds_Edda_(Brate)/S%C3%A5ngen_om_Vavtrudner&action=raw', 'Public domain (författaren död 1924)', 'Brate 1913', 'vafthrudnismal', 'brate1913-vaf.txt', 'wikisource-poem', NULL, 0);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('brate1913-vsp', 'Sämunds Edda', 'Erik Brate', 1913, 'https://sv.wikisource.org/w/index.php?title=S%C3%A4munds_Edda_(Brate)/Valans_sp%C3%A5dom&action=raw', 'Public domain (författaren död 1924)', 'Brate 1913', 'voluspa', 'brate1913-vsp.txt', 'wikisource-poem', NULL, 0);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('bugge-vsp', 'Völuspá (Sophus Bugges utgåva i normaliserad stavning)', 'Sophus Bugge; Wikiheimild', 1867, 'https://is.wikisource.org/w/index.php?title=V%C3%B6lusp%C3%A1&action=raw', 'CC BY-SA 4.0 (Wikiheimild); utgåvan public domain', NULL, 'voluspa', 'bugge-vsp.txt', 'wikisource-is', NULL, 0);
-INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('facs1891', 'Håndskriftet Nr. 2365 4to gl. kgl. samling (Codex regius af den ældre Edda) i fototypisk og diplomatisk gengivelse', 'Ludv. F. A. Wimmer & Finnur Jónsson', 1891, 'https://archive.org/details/handskriftetnr2300kben', 'Public domain (utgiven 1891)', NULL, NULL, NULL, NULL, NULL, 1);
+INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('facs1891', 'Håndskriftet Nr. 2365 4to gl. kgl. samling (Codex regius af den ældre Edda) i fototypisk og diplomatisk gengivelse', 'Ludv. F. A. Wimmer & Finnur Jónsson', 1891, 'https://archive.org/details/handskriftetnr2300kben', 'Public domain (utgiven 1891)', NULL, NULL, NULL, NULL, NULL, 0);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('fj1932', 'De gamle Eddadigte', 'Finnur Jónsson', 1932, 'https://heimskringla.no/wiki/H%C3%A1vam%C7%AB%CC%81l', 'Public domain (författaren död 1934)', 'Finnur Jónsson 1932', 'havamal', 'fj1932.html', 'heimskringla', 'iswikisource', 0);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('fj1932-grm', 'De gamle Eddadigte', 'Finnur Jónsson', 1932, 'https://heimskringla.no/wiki/Gr%C3%ADmnism%C7%AB%CC%81l', 'Public domain (författaren död 1934)', 'Finnur Jónsson 1932', 'grimnismal', 'fj1932-grm.html', 'heimskringla', NULL, 0);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('fj1932-lok', 'De gamle Eddadigte', 'Finnur Jónsson', 1932, 'https://heimskringla.no/wiki/Lokasenna_(FJ)', 'Public domain (författaren död 1934)', 'Finnur Jónsson 1932', 'lokasenna', 'fj1932-lok.html', 'heimskringla', NULL, 0);
@@ -182,6 +182,8 @@ INSERT INTO source (id, title, author, year, url, license, short, work_id, file,
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('fj1932-vaf', 'De gamle Eddadigte', 'Finnur Jónsson', 1932, 'https://heimskringla.no/wiki/Vaf%C3%BEr%C3%BA%C3%B0nism%C7%AB%CC%81l', 'Public domain (författaren död 1934)', 'Finnur Jónsson 1932', 'vafthrudnismal', 'fj1932-vaf.html', 'heimskringla', NULL, 0);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('fj1932-vsp', 'De gamle Eddadigte', 'Finnur Jónsson', 1932, 'https://heimskringla.no/wiki/V%C7%ABlusp%C7%AB%CC%81', 'Public domain (författaren död 1934)', 'Finnur Jónsson 1932', 'voluspa', 'fj1932-vsp.html', 'heimskringla', 'bugge-vsp', 0);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('gjellerup1895-vsp', 'Den ældre Eddas Gudesange', 'Karl Gjellerup', 1895, 'https://heimskringla.no/wiki/V%C3%B8lvens_Spaadom', 'Public domain (författaren död 1919)', 'Gjellerup 1895', 'voluspa', 'gjellerup1895-vsp.html', 'heimskringla-br', NULL, 0);
+INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('handrit', 'GKS 2365 4to, Stofnun Árna Magnússonar í íslenskum fræðum (handrit.is)', 'Stofnun Árna Magnússonar í íslenskum fræðum', NULL, 'https://handrit.is/manuscript/view/en/GKS04-2365', 'Fria att använda och återpublicera (besked från institutet 2026)', NULL, NULL, NULL, NULL, NULL, 1);
+INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('handrit-am738', 'AM 738 4to (Edda oblongata, 1680), Stofnun Árna Magnússonar í íslenskum fræðum (handrit.is)', 'Stofnun Árna Magnússonar í íslenskum fræðum', NULL, 'https://handrit.is/manuscript/view/en/AM04-0738', 'Fria att använda och återpublicera (besked från institutet 2026)', NULL, NULL, NULL, NULL, NULL, 1);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('horn1869', 'Den ældre Edda', 'Frederik Winkel Horn', 1869, 'https://heimskringla.no/wiki/Den_H%C3%B8jes_Sang_(F.W.Horn)', 'Public domain (författaren död 1898)', 'Winkel Horn 1869', 'havamal', 'horn1869.html', 'heimskringla', NULL, 0);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('iswikisource', 'Hávamál (nútímastafsetning)', 'Wikiheimild', NULL, 'https://is.wikisource.org/w/index.php?title=H%C3%A1vam%C3%A1l&action=raw', 'CC BY-SA 4.0 (Wikiheimild)', NULL, 'havamal', 'iswikisource.txt', 'wikisource-is', NULL, 0);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('me1928', 'Edda-kvæde. Norrøne fornsongar (2. utg.)', 'Ivar Mortensson-Egnund', 1928, 'https://heimskringla.no/wiki/H%C3%A5vam%C3%A5l', 'Public domain (författaren död 1934)', 'Mortensson-Egnund 1928', 'havamal', 'me1928.html', 'heimskringla-br', NULL, 0);
@@ -1458,40 +1460,43 @@ INSERT INTO group_text (group_id, lang, title, description) VALUES ('voluspa/ygg
 INSERT INTO group_text (group_id, lang, title, description) VALUES ('voluspa/yggdrasil', 'sv', 'Yggdrasil och nornorna', 'Världsträdet, asken Yggdrasil, står ständigt grönt över Urds brunn. Från en sal under trädet kommer de tre nornorna, Urd, Verdandi och Skuld, som bestämmer människornas öden.');
 
 -- manuscript
-INSERT INTO manuscript (id, shelfmark, name, date, source_id, image_url, text_x, text_y, text_w, text_h, catalog_url) VALUES ('GKS2365', 'GKS 2365 4to', 'Codex Regius', 'ca 1270', 'facs1891', 'https://archive.org/download/handskriftetnr2300kben/page/n{n}_w1600.jpg', 0.16, 0.125, 0.69, 0.705, 'https://handrit.is/manuscript/view/en/GKS04-2365');
+INSERT INTO manuscript (id, shelfmark, name, date, source_id, image_url) VALUES ('AM738', 'AM 738 4to', 'Edda oblongata', '1680', 'handrit-am738', 'https://myndir.handrit.is/file/Handrit.is/AM%20738%204to/{n}/SECONDARY_DISPLAY');
+INSERT INTO manuscript (id, shelfmark, name, date, source_id, image_url) VALUES ('GKS2365', 'GKS 2365 4to', 'Codex Regius', 'ca 1270', 'handrit', 'https://myndir.handrit.is/file/Handrit.is/GKS%202365%204to/{n}/SECONDARY_DISPLAY');
 
 -- folio
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (1, 'GKS2365', '1r', 1, 'img/GKS2365/1r.jpg', 84, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (2, 'GKS2365', '1v', 2, 'img/GKS2365/1v.jpg', 85, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (3, 'GKS2365', '2r', 3, 'img/GKS2365/2r.jpg', 88, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (4, 'GKS2365', '2v', 4, 'img/GKS2365/2v.jpg', 89, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (5, 'GKS2365', '3r', 5, 'img/GKS2365/3r.jpg', 92, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (6, 'GKS2365', '3v', 6, 'img/GKS2365/3v.jpg', 93, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (7, 'GKS2365', '4r', 7, 'img/GKS2365/4r.jpg', 96, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (8, 'GKS2365', '4v', 8, 'img/GKS2365/4v.jpg', 97, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (9, 'GKS2365', '5r', 9, 'img/GKS2365/5r.jpg', 100, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (10, 'GKS2365', '5v', 10, 'img/GKS2365/5v.jpg', 101, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (11, 'GKS2365', '6r', 11, 'img/GKS2365/6r.jpg', 104, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (12, 'GKS2365', '6v', 12, 'img/GKS2365/6v.jpg', 105, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (13, 'GKS2365', '7r', 13, 'img/GKS2365/7r.jpg', 108, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (14, 'GKS2365', '7v', 14, 'img/GKS2365/7v.jpg', 109, 0, 0.74);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (15, 'GKS2365', '8r', 15, 'img/GKS2365/8r.jpg', 112, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (16, 'GKS2365', '8v', 16, 'img/GKS2365/8v.jpg', 113, 0, 0.25);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (17, 'GKS2365', '9r', 17, 'img/GKS2365/9r.jpg', 116, 0.8, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (18, 'GKS2365', '9v', 18, 'img/GKS2365/9v.jpg', 117, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (19, 'GKS2365', '10r', 19, 'img/GKS2365/10r.jpg', 120, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (20, 'GKS2365', '10v', 20, 'img/GKS2365/10v.jpg', 121, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (21, 'GKS2365', '11r', 21, 'img/GKS2365/11r.jpg', 124, 0, 0.75);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (22, 'GKS2365', '15r', 29, 'img/GKS2365/15r.jpg', 140, 0.35, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (23, 'GKS2365', '15v', 30, 'img/GKS2365/15v.jpg', 141, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (24, 'GKS2365', '16r', 31, 'img/GKS2365/16r.jpg', 144, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (25, 'GKS2365', '16v', 32, 'img/GKS2365/16v.jpg', 145, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (26, 'GKS2365', '17r', 33, 'img/GKS2365/17r.jpg', 148, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (27, 'GKS2365', '17v', 34, 'img/GKS2365/17v.jpg', 149, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (28, 'GKS2365', '18r', 35, 'img/GKS2365/18r.jpg', 152, 0, 0.85);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (29, 'GKS2365', '31v', 62, 'img/GKS2365/31v.jpg', 205, 0.93, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (30, 'GKS2365', '32r', 63, 'img/GKS2365/32r.jpg', 208, 0, 0);
-INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after) VALUES (31, 'GKS2365', '32v', 64, 'img/GKS2365/32v.jpg', 209, 0, 0);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (1, 'GKS2365', '1r', 1, 'img/GKS2365/1r.jpg', 10, 0, 0, 0.1, 0.04, 0.82, 0.825);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (2, 'GKS2365', '1v', 2, 'img/GKS2365/1v.jpg', 11, 0, 0, 0.11, 0.04, 0.84, 0.82);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (3, 'GKS2365', '2r', 3, 'img/GKS2365/2r.jpg', 12, 0, 0, 0.08, 0.055, 0.825, 0.87);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (4, 'GKS2365', '2v', 4, 'img/GKS2365/2v.jpg', 13, 0, 0, 0.08, 0.05, 0.87, 0.85);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (5, 'GKS2365', '3r', 5, 'img/GKS2365/3r.jpg', 14, 0, 0, 0.08, 0.04, 0.81, 0.855);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (6, 'GKS2365', '3v', 6, 'img/GKS2365/3v.jpg', 15, 0, 0, 0.11, 0.04, 0.84, 0.83);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (7, 'GKS2365', '4r', 7, 'img/GKS2365/4r.jpg', 16, 0, 0, 0.06, 0.04, 0.84, 0.83);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (8, 'GKS2365', '4v', 8, 'img/GKS2365/4v.jpg', 17, 0, 0, 0.11, 0.03, 0.81, 0.835);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (9, 'GKS2365', '5r', 9, 'img/GKS2365/5r.jpg', 18, 0, 0, 0.11, 0.07, 0.83, 0.795);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (10, 'GKS2365', '5v', 10, 'img/GKS2365/5v.jpg', 19, 0, 0, 0.09, 0.07, 0.85, 0.8);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (11, 'GKS2365', '6r', 11, 'img/GKS2365/6r.jpg', 20, 0, 0, 0.05, 0.06, 0.855, 0.805);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (12, 'GKS2365', '6v', 12, 'img/GKS2365/6v.jpg', 21, 0, 0, 0.11, 0.04, 0.84, 0.81);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (13, 'GKS2365', '7r', 13, 'img/GKS2365/7r.jpg', 22, 0, 0, 0.05, 0.05, 0.84, 0.86);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (14, 'GKS2365', '7v', 14, 'img/GKS2365/7v.jpg', 23, 0, 0.74, 0.09, 0.075, 0.83, 0.82);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (15, 'GKS2365', '8r', 15, 'img/GKS2365/8r.jpg', 24, 0, 0, 0.05, 0.04, 0.855, 0.875);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (16, 'GKS2365', '8v', 16, 'img/GKS2365/8v.jpg', 25, 0, 0.25, 0.09, 0.045, 0.86, 0.805);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (17, 'GKS2365', '9r', 17, 'img/GKS2365/9r.jpg', 26, 0.8, 0, 0.05, 0.04, 0.84, 0.865);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (18, 'GKS2365', '9v', 18, 'img/GKS2365/9v.jpg', 27, 0, 0, 0.2, 0.045, 0.77, 0.84);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (19, 'GKS2365', '10r', 19, 'img/GKS2365/10r.jpg', 28, 0, 0, 0.05, 0.03, 0.84, 0.855);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (20, 'GKS2365', '10v', 20, 'img/GKS2365/10v.jpg', 29, 0, 0, 0.155, 0.03, 0.795, 0.855);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (21, 'GKS2365', '11r', 21, 'img/GKS2365/11r.jpg', 30, 0, 0.75, 0.05, 0.03, 0.825, 0.835);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (22, 'GKS2365', '15r', 29, 'img/GKS2365/15r.jpg', 38, 0.35, 0, 0.08, 0.03, 0.795, 0.835);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (23, 'GKS2365', '15v', 30, 'img/GKS2365/15v.jpg', 39, 0, 0, 0.125, 0.02, 0.735, 0.84);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (24, 'GKS2365', '16r', 31, 'img/GKS2365/16r.jpg', 40, 0, 0, 0.08, 0.05, 0.81, 0.82);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (25, 'GKS2365', '16v', 32, 'img/GKS2365/16v.jpg', 41, 0, 0, 0.11, 0.025, 0.78, 0.905);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (26, 'GKS2365', '17r', 33, 'img/GKS2365/17r.jpg', 42, 0, 0, 0.08, 0.03, 0.81, 0.84);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (27, 'GKS2365', '17v', 34, 'img/GKS2365/17v.jpg', 43, 0, 0, 0.06, 0.05, 0.815, 0.825);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (28, 'GKS2365', '18r', 35, 'img/GKS2365/18r.jpg', 44, 0, 0.85, 0.08, 0.03, 0.86, 0.865);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (29, 'GKS2365', '31v', 62, 'img/GKS2365/31v.jpg', 71, 0.93, 0, 0.09, 0.04, 0.815, 0.78);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (30, 'GKS2365', '32r', 63, 'img/GKS2365/32r.jpg', 72, 0, 0, 0.06, 0.06, 0.815, 0.775);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (31, 'GKS2365', '32v', 64, 'img/GKS2365/32v.jpg', 73, 0, 0, 0.11, 0.05, 0.83, 0.785);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (32, 'AM738', '16r', 1, 'img/AM738/16r.jpg', 42, 0, 0, 0.165, 0.035, 0.5, 0.845);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (33, 'AM738', '16v', 2, 'img/AM738/16v.jpg', 43, 0, 0, 0.355, 0.06, 0.48, 0.79);
 
 -- folio_range
 INSERT INTO folio_range (folio_id, work_id, first, last, sort) VALUES (1, 'voluspa', 1, 16, 1);
@@ -1528,6 +1533,17 @@ INSERT INTO folio_range (folio_id, work_id, first, last, sort) VALUES (28, 'thry
 INSERT INTO folio_range (folio_id, work_id, first, last, sort) VALUES (29, 'sigrdrifumal', 1, 1, 1);
 INSERT INTO folio_range (folio_id, work_id, first, last, sort) VALUES (30, 'sigrdrifumal', 1, 13, 1);
 INSERT INTO folio_range (folio_id, work_id, first, last, sort) VALUES (31, 'sigrdrifumal', 13, 29, 1);
+
+-- stanza_page
+INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('sigrdrifumal', 30, 32, 0.408, 0.497);
+INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('sigrdrifumal', 31, 32, 0.5035, 0.557);
+INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('sigrdrifumal', 32, 32, 0.5586, 0.637);
+INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('sigrdrifumal', 33, 32, 0.637, 0.7265);
+INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('sigrdrifumal', 34, 32, 0.7265, 0.7966);
+INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('sigrdrifumal', 35, 32, 0.799, 0.879);
+INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('sigrdrifumal', 35, 33, 0.065, 0.1);
+INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('sigrdrifumal', 36, 33, 0.09, 0.168);
+INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('sigrdrifumal', 37, 33, 0.173, 0.243);
 
 -- stanza
 INSERT INTO stanza (id, work_id, number, group_id, gloss_source_id, gloss_status, region_x, region_y, region_w, region_h, speaker_id) VALUES (1, 'havamal', 1, 'havamal/gest-kommer', 'ai', 'ai-utkast', NULL, NULL, NULL, NULL, NULL);
@@ -130124,12 +130140,12 @@ INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.explain', 'fo', 'Hvat �
 INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.explain', 'is', 'Hvað erindið merkir og samhengi þess');
 INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.explain', 'no', 'Hva strofen betyr, og sammenhengen den står i');
 INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.explain', 'sv', 'Vad strofen betyder och dess sammanhang');
-INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.image', 'da', 'Fotografi af bladet i Codex Regius (GKS 2365 4to)');
-INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.image', 'en', 'Photograph of the leaf in the Codex Regius (GKS 2365 4to)');
-INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.image', 'fo', 'Mynd av blaðnum í Codex Regius (GKS 2365 4to)');
-INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.image', 'is', 'Ljósmynd af blaðinu í Konungsbók (GKS 2365 4to)');
-INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.image', 'no', 'Fotografi av bladet i Codex Regius (GKS 2365 4to)');
-INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.image', 'sv', 'Fotografi av bladet i Codex Regius (GKS 2365 4to)');
+INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.image', 'da', 'Fotografi af håndskriftens blad');
+INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.image', 'en', 'Photograph of the manuscript leaf');
+INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.image', 'fo', 'Mynd av blaðnum í handritinum');
+INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.image', 'is', 'Ljósmynd af blaði handritsins');
+INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.image', 'no', 'Fotografi av håndskriftens blad');
+INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.image', 'sv', 'Fotografi av handskriftens blad');
 INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.ipa', 'da', 'Rekonstrueret udtale i det internationale fonetiske alfabet');
 INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.ipa', 'en', 'Reconstructed pronunciation in the International Phonetic Alphabet');
 INSERT INTO ui_text (key, lang, text) VALUES ('layerDesc.ipa', 'fo', 'Endurgjørdur framburður við altjóða ljóðskrift');
@@ -130568,6 +130584,12 @@ INSERT INTO ui_text (key, lang, text) VALUES ('license.digitization', 'fo', 'tal
 INSERT INTO ui_text (key, lang, text) VALUES ('license.digitization', 'is', 'stafræn útgáfa');
 INSERT INTO ui_text (key, lang, text) VALUES ('license.digitization', 'no', 'digitalisering');
 INSERT INTO ui_text (key, lang, text) VALUES ('license.digitization', 'sv', 'digitalisering');
+INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'da', 'Frie at bruge og genudgive (meddelelse fra instituttet 2026)');
+INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'en', 'Free to use and republish (statement from the institute, 2026)');
+INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'fo', 'Frítt at nýta og endurútgeva (svar frá stovninum 2026)');
+INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'is', 'Öllum frjálsar til afnota og endurbirtingar (svar frá stofnuninni 2026)');
+INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'no', 'Frie å bruke og publisere på nytt (melding fra instituttet 2026)');
+INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'sv', 'Fria att använda och återpublicera (besked från institutet 2026)');
 INSERT INTO ui_text (key, lang, text) VALUES ('license.published', 'da', 'udgivet {y}');
 INSERT INTO ui_text (key, lang, text) VALUES ('license.published', 'en', 'published {y}');
 INSERT INTO ui_text (key, lang, text) VALUES ('license.published', 'fo', 'útgivið {y}');
@@ -132050,12 +132072,6 @@ INSERT INTO ui_text (key, lang, text) VALUES ('stanza.chooseLayers', 'fo', 'Vel 
 INSERT INTO ui_text (key, lang, text) VALUES ('stanza.chooseLayers', 'is', 'Velja lög');
 INSERT INTO ui_text (key, lang, text) VALUES ('stanza.chooseLayers', 'no', 'Velg lag');
 INSERT INTO ui_text (key, lang, text) VALUES ('stanza.chooseLayers', 'sv', 'Välj lager');
-INSERT INTO ui_text (key, lang, text) VALUES ('stanza.colorImages', 'da', 'farvefotografier på handrit.is');
-INSERT INTO ui_text (key, lang, text) VALUES ('stanza.colorImages', 'en', 'colour photographs at handrit.is');
-INSERT INTO ui_text (key, lang, text) VALUES ('stanza.colorImages', 'fo', 'litmyndir á handrit.is');
-INSERT INTO ui_text (key, lang, text) VALUES ('stanza.colorImages', 'is', 'litmyndir á handrit.is');
-INSERT INTO ui_text (key, lang, text) VALUES ('stanza.colorImages', 'no', 'fargefotografier på handrit.is');
-INSERT INTO ui_text (key, lang, text) VALUES ('stanza.colorImages', 'sv', 'färgfotografier på handrit.is');
 INSERT INTO ui_text (key, lang, text) VALUES ('stanza.foLexicon', 'da', 'Gloserne kommer fra en færøsk ordliste pr. opslagsord og bøjes automatisk efter den oldislandske form (regelbaseret, kan indeholde fejl).');
 INSERT INTO ui_text (key, lang, text) VALUES ('stanza.foLexicon', 'en', 'The glosses come from a Faroese word list per headword and are inflected automatically after the Old Norse form (rule-based, may contain errors).');
 INSERT INTO ui_text (key, lang, text) VALUES ('stanza.foLexicon', 'fo', 'Glossurnar koma úr einum føroyskum orðalista eftir uppsláttarorðum og verða bendar sjálvvirkandi eftir norrøna forminum (reglubundið, kann hava feilir).');

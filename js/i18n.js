@@ -85,8 +85,7 @@ export const layerDesc = (code, fallback) => (has(`layerDesc.${code}`) ? t(`laye
 export function layerLabel(l, { short = false } = {}) {
   const lang = l.lang === 'is' && l.layer !== 'modern' && has('lang.isShort') ? t('lang.isShort') : langName(l.lang, l.lang_name);
   let name;
-  if (l.layer === 'image') name = `${layerName('image')} (Codex Regius)`;
-  else if (l.layer === 'old') return short ? t('layer.old.short') : `${lang}${l.year ? ` ${t('period', { y: l.year })}` : ''} (${t('status.rekonstruktion').toLowerCase()})`;
+  if (l.layer === 'old') return short ? t('layer.old.short') : `${lang}${l.year ? ` ${t('period', { y: l.year })}` : ''} (${t('status.rekonstruktion').toLowerCase()})`;
   else if (l.layer === 'modern') return short ? layerName('modern').charAt(0).toUpperCase() + layerName('modern').slice(1) : lang;
   else name = has(`layer.${l.layer}.${l.lang}`) ? t(`layer.${l.layer}.${l.lang}`) : layerName(l.layer);
   if (l.credit) name += ` (${l.credit})`;
@@ -124,5 +123,6 @@ export function sourceText(id, field, value) {
     .replace(/författaren död (\d+)/, (_, y) => t('license.died', { y }))
     .replace(/utgiven (\d+)/, (_, y) => t('license.published', { y }))
     .replace('(ordboken)', `(${t('license.dictionary')})`)
-    .replace('digitalisering', t('license.digitization'));
+    .replace('digitalisering', t('license.digitization'))
+    .replace('Fria att använda och återpublicera (besked från institutet 2026)', t('license.handritFree'));
 }

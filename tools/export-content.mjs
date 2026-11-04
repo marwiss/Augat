@@ -12,7 +12,7 @@ import { APP } from '../js/app-info.js';
 const CONTENT_TABLES = [
   ['meta'], ['language'], ['layer_type'], ['layer_catalog'], ['work'], ['work_text'],
   ['source'], ['source_layer'], ['source_map'], ['stanza_group'], ['group_text'],
-  ['manuscript'], ['folio'], ['folio_range'], ['stanza'], ['refrain'], ['line'],
+  ['manuscript'], ['folio'], ['folio_range'], ['stanza_page'], ['stanza'], ['refrain'], ['line'],
   ['lemma'], ['lemma_variant'], ['lemma_part'], ['lemma_part_note'], ['lemma_gloss'], ['lemma_cognate'],
   ['token'], ['token_gloss', "lang IN ('sv', 'da', 'no', 'en')"], ['paradigm'], ['paradigm_form'],
   ['stanza_text', 'derived = 0'], ['theme'], ['theme_text'], ['stanza_theme', 'derived = 0'], ['theme_lemma'], ['recording'],
