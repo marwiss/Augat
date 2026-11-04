@@ -7,7 +7,7 @@
 // konstanter; testerna kontrollerar att de stämmer med APP.
 export const APP = {
   name: 'Augat',
-  version: '1.1.0',              // samma som i package.json (testerna kontrollerar)
+  version: '1.1.1',              // samma som i package.json (testerna kontrollerar)
   slug: 'augat',                 // i adresser, cachenamn, lagringsnycklar och säkerhetskopior
   dbFile: 'db/augat.sqlite',     // databasen, relativt appens rot
   legacySlugs: ['auga', 'havamal'], // tidigare prefix för lagringsnycklar (data läses därifrån), nyast först

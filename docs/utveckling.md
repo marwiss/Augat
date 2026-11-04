@@ -229,7 +229,7 @@ Båda fungerar utan server och utan konto. Allt sparas i granskarens eller uppl�
 
 ## Manuskriptbilder
 
-Bilderna i `img/` är färgfoton av handskriften från handrit.is (Stofnun Árna Magnússonar í íslenskum fræðum), nedskalade till 3000 bildpunkter på längsta sidan. Institutet har meddelat (3 november 2026, svar på en fråga till handrit@handrit.is) att bilderna på handrit.is är fria för alla att använda och återpublicera.
+Bilderna i `img/` är färgfoton av handskrifterna från handrit.is, nedskalade till 3000 bildpunkter på längsta sidan. Enligt besked från Stofnun Árna Magnússonar í íslenskum fræðum (3 november 2026, svar på en fråga till handrit@handrit.is) är bilderna på handrit.is fria för alla att använda och återpublicera.
 
 Katalogsidorna på handrit.is skyddas mot automatisk trafik (Cloudflare Turnstile). Bildernas adresser står i institutets öppna katalogdata ([Handrit/Manuscripts](https://github.com/Handrit/Manuscripts), elementet `<facsimile>` i TEI-posten). `fetch-sources.mjs` hämtar dem från bildservern `myndir.handrit.is` med 30 sekunders mellanrum. `folio.photo` är bildens nummer (`<surface n="…">`, där försättsbladen `-FFl` inte används).
 
@@ -237,4 +237,4 @@ Fotona är olika beskurna, så `folio.text_x`, `text_y`, `text_w` och `text_h` a
 
 Den diplomatariska avläsningen gjordes efter faksimilutgåvan 1891 (källan `facs1891`, public domain, archive.org). Appen visade tidigare den utgåvans bilder.
 
-Strofer som saknas i Codex Regius kan visas ur en annan handskrift. Lägg då till handskriften i `manuscript` (med egen rad i `source`) och sidorna i `folio`, och ange strofens sida och läge i `stanza_page` (`y0` och `y1` är andel av bildens höjd). En strof över två sidor får två rader. Sigrdrífumál 30–37 visas så ur AM 738 4to.
+Strofer som saknas i Codex Regius kan visas ur en annan handskrift. Lägg då till handskriften i `manuscript` (med egen rad i `source`) och sidorna i `folio`, och ange strofens sida och läge i `stanza_page` (`y0` och `y1` är andel av bildens höjd). En strof över två sidor får två rader. Sigrdrífumál 30–37 visas så ur AM 738 4to och Völuspá 34, 54 och 65 ur Hauksbók (AM 544 4to).

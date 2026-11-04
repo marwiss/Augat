@@ -6,7 +6,7 @@
 // Ett klassiskt skript (inte en ES-modul), därför står appens kortnamn och databasens sökväg här i stället
 // för att importeras från js/app-info.js. Testerna (tools/test.mjs) kontrollerar att de stämmer, och att
 // SHELL innehåller alla moduler och stilmallar. Höj versionsnumret i CACHE när SHELL ändras.
-const CACHE = 'augat-v24';
+const CACHE = 'augat-v25';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icons/favicon-32.png', 'icons/apple-touch-icon.png',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',

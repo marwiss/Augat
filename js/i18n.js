@@ -124,5 +124,5 @@ export function sourceText(id, field, value) {
     .replace(/utgiven (\d+)/, (_, y) => t('license.published', { y }))
     .replace('(ordboken)', `(${t('license.dictionary')})`)
     .replace('digitalisering', t('license.digitization'))
-    .replace('Fria att använda och återpublicera (besked från institutet 2026)', t('license.handritFree'));
+    .replace('Fria att använda och återpublicera (besked från handrit.is 2026)', t('license.handritFree'));
 }

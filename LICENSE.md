@@ -41,7 +41,7 @@ Följande delar omfattas inte av punkt 1 och 2. De får användas enligt sina eg
 | Material | Villkor |
 |---|---|
 | Utgåvor och översättningar: Finnur Jónsson 1932 (text och kommentar), Erik Brate 1913, Frederik Winkel Horn 1869, Karl Gjellerup 1895, Olaf Hansen 1911, Ivar Mortensson-Egnund 1928, Henry Adams Bellows 1923 | Public domain (författarna dog senast 1939) |
-| Fotona av handskrifterna GKS 2365 4to (Codex Regius) och AM 738 4to i `img/`, från handrit.is, Stofnun Árna Magnússonar í íslenskum fræðum | Fria för alla att använda och återpublicera, enligt institutets besked den 3 november 2026 |
+| Fotona i `img/` från handrit.is: GKS 2365 4to (Codex Regius) och AM 738 4to (Stofnun Árna Magnússonar í íslenskum fræðum), AM 544 4to (Den Arnamagnæanske Samling) | Fria för alla att använda och återpublicera, enligt besked från Stofnun Árna Magnússonar den 3 november 2026 om bilderna på handrit.is |
 | Faksimilutgåvan av Codex Regius (Wimmer & Finnur Jónsson 1891), grund för den diplomatariska avläsningen | Public domain |
 | Modern isländsk text och Sophus Bugges utgåva ur Wikiheimild (is.wikisource) | CC BY-SA 4.0 |
 | Historiska ordformer ur Wiktionary (via kaikki.org/Wiktextract), där källan anges som Wiktionary | CC BY-SA 4.0 |
@@ -71,6 +71,6 @@ Copyright © 2026 Martin. All rights not expressly granted are reserved. Augat m
   - MIT;
   - OFL;
   - GPL 3.0 (the speech synthesizer espeak-ng, which runs as a separate program in a web worker);
-  - the photographs of GKS 2365 4to and AM 738 4to in `img/`, from handrit.is (Stofnun Árna Magnússonar í íslenskum fræðum), which according to the institute (3 November 2026) are free for everyone to use and republish.
+  - the photographs of GKS 2365 4to, AM 738 4to and AM 544 4to in `img/`, from handrit.is, which according to Stofnun Árna Magnússonar í íslenskum fræðum (3 November 2026) are free for everyone to use and republish.
 
   The restrictions above cannot be imposed on that material. The database records the source and licence of every text layer.

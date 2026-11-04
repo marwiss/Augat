@@ -1,11 +1,11 @@
 -- Augat: innehållet (källtabellerna i db/augat.sqlite), skrivet av tools/export-content.mjs.
--- 2026-11-04T12:56:33.552Z
+-- 2026-11-04T13:18:20.101Z
 BEGIN;
 
 -- meta
-INSERT INTO meta (key, value) VALUES ('derived_at', '2026-11-04T12:54:50.620Z');
+INSERT INTO meta (key, value) VALUES ('derived_at', '2026-11-04T13:18:18.176Z');
 INSERT INTO meta (key, value) VALUES ('migrated_from_files', '2026-10-30T09:05:17.558Z');
-INSERT INTO meta (key, value) VALUES ('schema_version', '9');
+INSERT INTO meta (key, value) VALUES ('schema_version', '10');
 
 -- language
 INSERT INTO language (code, name_sv, name_en, speech_lang, is_reconstruction, sort, branch, year) VALUES ('da', 'Danska', 'Danish', 'da-DK', 0, 6, 'modern', NULL);
@@ -182,8 +182,9 @@ INSERT INTO source (id, title, author, year, url, license, short, work_id, file,
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('fj1932-vaf', 'De gamle Eddadigte', 'Finnur Jónsson', 1932, 'https://heimskringla.no/wiki/Vaf%C3%BEr%C3%BA%C3%B0nism%C7%AB%CC%81l', 'Public domain (författaren död 1934)', 'Finnur Jónsson 1932', 'vafthrudnismal', 'fj1932-vaf.html', 'heimskringla', NULL, 0);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('fj1932-vsp', 'De gamle Eddadigte', 'Finnur Jónsson', 1932, 'https://heimskringla.no/wiki/V%C7%ABlusp%C7%AB%CC%81', 'Public domain (författaren död 1934)', 'Finnur Jónsson 1932', 'voluspa', 'fj1932-vsp.html', 'heimskringla', 'bugge-vsp', 0);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('gjellerup1895-vsp', 'Den ældre Eddas Gudesange', 'Karl Gjellerup', 1895, 'https://heimskringla.no/wiki/V%C3%B8lvens_Spaadom', 'Public domain (författaren död 1919)', 'Gjellerup 1895', 'voluspa', 'gjellerup1895-vsp.html', 'heimskringla-br', NULL, 0);
-INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('handrit', 'GKS 2365 4to, Stofnun Árna Magnússonar í íslenskum fræðum (handrit.is)', 'Stofnun Árna Magnússonar í íslenskum fræðum', NULL, 'https://handrit.is/manuscript/view/en/GKS04-2365', 'Fria att använda och återpublicera (besked från institutet 2026)', NULL, NULL, NULL, NULL, NULL, 1);
-INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('handrit-am738', 'AM 738 4to (Edda oblongata, 1680), Stofnun Árna Magnússonar í íslenskum fræðum (handrit.is)', 'Stofnun Árna Magnússonar í íslenskum fræðum', NULL, 'https://handrit.is/manuscript/view/en/AM04-0738', 'Fria att använda och återpublicera (besked från institutet 2026)', NULL, NULL, NULL, NULL, NULL, 1);
+INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('handrit', 'GKS 2365 4to, Stofnun Árna Magnússonar í íslenskum fræðum (handrit.is)', 'Stofnun Árna Magnússonar í íslenskum fræðum', NULL, 'https://handrit.is/manuscript/view/en/GKS04-2365', 'Fria att använda och återpublicera (besked från handrit.is 2026)', NULL, NULL, NULL, NULL, NULL, 1);
+INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('handrit-am544', 'AM 544 4to (Hauksbók, ca 1290–1360), Den Arnamagnæanske Samling (handrit.is)', 'Den Arnamagnæanske Samling, Københavns Universitet', NULL, 'https://handrit.is/manuscript/view/en/AM04-0544', 'Fria att använda och återpublicera (besked från handrit.is 2026)', NULL, NULL, NULL, NULL, NULL, 1);
+INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('handrit-am738', 'AM 738 4to (Edda oblongata, 1680), Stofnun Árna Magnússonar í íslenskum fræðum (handrit.is)', 'Stofnun Árna Magnússonar í íslenskum fræðum', NULL, 'https://handrit.is/manuscript/view/en/AM04-0738', 'Fria att använda och återpublicera (besked från handrit.is 2026)', NULL, NULL, NULL, NULL, NULL, 1);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('horn1869', 'Den ældre Edda', 'Frederik Winkel Horn', 1869, 'https://heimskringla.no/wiki/Den_H%C3%B8jes_Sang_(F.W.Horn)', 'Public domain (författaren död 1898)', 'Winkel Horn 1869', 'havamal', 'horn1869.html', 'heimskringla', NULL, 0);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('iswikisource', 'Hávamál (nútímastafsetning)', 'Wikiheimild', NULL, 'https://is.wikisource.org/w/index.php?title=H%C3%A1vam%C3%A1l&action=raw', 'CC BY-SA 4.0 (Wikiheimild)', NULL, 'havamal', 'iswikisource.txt', 'wikisource-is', NULL, 0);
 INSERT INTO source (id, title, author, year, url, license, short, work_id, file, parser, align_with, images) VALUES ('me1928', 'Edda-kvæde. Norrøne fornsongar (2. utg.)', 'Ivar Mortensson-Egnund', 1928, 'https://heimskringla.no/wiki/H%C3%A5vam%C3%A5l', 'Public domain (författaren död 1934)', 'Mortensson-Egnund 1928', 'havamal', 'me1928.html', 'heimskringla-br', NULL, 0);
@@ -1460,6 +1461,7 @@ INSERT INTO group_text (group_id, lang, title, description) VALUES ('voluspa/ygg
 INSERT INTO group_text (group_id, lang, title, description) VALUES ('voluspa/yggdrasil', 'sv', 'Yggdrasil och nornorna', 'Världsträdet, asken Yggdrasil, står ständigt grönt över Urds brunn. Från en sal under trädet kommer de tre nornorna, Urd, Verdandi och Skuld, som bestämmer människornas öden.');
 
 -- manuscript
+INSERT INTO manuscript (id, shelfmark, name, date, source_id, image_url) VALUES ('AM544', 'AM 544 4to', 'Hauksbók', 'ca 1290–1360', 'handrit-am544', 'https://myndir.handrit.is/file/Handrit.is/AM%20544%204to/{n}/SECONDARY_DISPLAY');
 INSERT INTO manuscript (id, shelfmark, name, date, source_id, image_url) VALUES ('AM738', 'AM 738 4to', 'Edda oblongata', '1680', 'handrit-am738', 'https://myndir.handrit.is/file/Handrit.is/AM%20738%204to/{n}/SECONDARY_DISPLAY');
 INSERT INTO manuscript (id, shelfmark, name, date, source_id, image_url) VALUES ('GKS2365', 'GKS 2365 4to', 'Codex Regius', 'ca 1270', 'handrit', 'https://myndir.handrit.is/file/Handrit.is/GKS%202365%204to/{n}/SECONDARY_DISPLAY');
 
@@ -1497,6 +1499,8 @@ INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_befor
 INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (31, 'GKS2365', '32v', 64, 'img/GKS2365/32v.jpg', 73, 0, 0, 0.11, 0.05, 0.83, 0.785);
 INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (32, 'AM738', '16r', 1, 'img/AM738/16r.jpg', 42, 0, 0, 0.165, 0.035, 0.5, 0.845);
 INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (33, 'AM738', '16v', 2, 'img/AM738/16v.jpg', 43, 0, 0, 0.355, 0.06, 0.48, 0.79);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (34, 'AM544', '20v', 1, 'img/AM544/20v.jpg', 43, 0, 0, 0.37, 0.06, 0.615, 0.8);
+INSERT INTO folio (id, manuscript_id, name, sort, image_path, photo, other_before, other_after, text_x, text_y, text_w, text_h) VALUES (35, 'AM544', '21r', 2, 'img/AM544/21r.jpg', 44, 0, 0, 0.05, 0.08, 0.58, 0.34);
 
 -- folio_range
 INSERT INTO folio_range (folio_id, work_id, first, last, sort) VALUES (1, 'voluspa', 1, 16, 1);
@@ -1544,6 +1548,9 @@ INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('sigrdrifuma
 INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('sigrdrifumal', 35, 33, 0.065, 0.1);
 INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('sigrdrifumal', 36, 33, 0.09, 0.168);
 INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('sigrdrifumal', 37, 33, 0.173, 0.243);
+INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('voluspa', 34, 34, 0.274, 0.316);
+INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('voluspa', 54, 35, 0.105, 0.155);
+INSERT INTO stanza_page (work_id, number, folio_id, y0, y1) VALUES ('voluspa', 65, 35, 0.345, 0.378);
 
 -- stanza
 INSERT INTO stanza (id, work_id, number, group_id, gloss_source_id, gloss_status, region_x, region_y, region_w, region_h, speaker_id) VALUES (1, 'havamal', 1, 'havamal/gest-kommer', 'ai', 'ai-utkast', NULL, NULL, NULL, NULL, NULL);
@@ -130584,12 +130591,12 @@ INSERT INTO ui_text (key, lang, text) VALUES ('license.digitization', 'fo', 'tal
 INSERT INTO ui_text (key, lang, text) VALUES ('license.digitization', 'is', 'stafræn útgáfa');
 INSERT INTO ui_text (key, lang, text) VALUES ('license.digitization', 'no', 'digitalisering');
 INSERT INTO ui_text (key, lang, text) VALUES ('license.digitization', 'sv', 'digitalisering');
-INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'da', 'Frie at bruge og genudgive (meddelelse fra instituttet 2026)');
-INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'en', 'Free to use and republish (statement from the institute, 2026)');
-INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'fo', 'Frítt at nýta og endurútgeva (svar frá stovninum 2026)');
-INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'is', 'Öllum frjálsar til afnota og endurbirtingar (svar frá stofnuninni 2026)');
-INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'no', 'Frie å bruke og publisere på nytt (melding fra instituttet 2026)');
-INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'sv', 'Fria att använda och återpublicera (besked från institutet 2026)');
+INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'da', 'Frie at bruge og genudgive (meddelelse fra handrit.is 2026)');
+INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'en', 'Free to use and republish (statement from handrit.is, 2026)');
+INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'fo', 'Frítt at nýta og endurútgeva (svar frá handrit.is 2026)');
+INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'is', 'Öllum frjálsar til afnota og endurbirtingar (svar frá handrit.is 2026)');
+INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'no', 'Frie å bruke og publisere på nytt (melding fra handrit.is 2026)');
+INSERT INTO ui_text (key, lang, text) VALUES ('license.handritFree', 'sv', 'Fria att använda och återpublicera (besked från handrit.is 2026)');
 INSERT INTO ui_text (key, lang, text) VALUES ('license.published', 'da', 'udgivet {y}');
 INSERT INTO ui_text (key, lang, text) VALUES ('license.published', 'en', 'published {y}');
 INSERT INTO ui_text (key, lang, text) VALUES ('license.published', 'fo', 'útgivið {y}');

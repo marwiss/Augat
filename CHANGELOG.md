@@ -2,6 +2,10 @@
 
 Versionsnumren följer [semantisk versionshantering](https://semver.org/lang/sv/). Versionen står i `package.json` och `js/app-info.js`.
 
+## 1.1.1 – alla strofer har bild
+
+- Völuspá 34, 54 och 65, som saknas i Codex Regius, visas ur Hauksbók (AM 544 4to). Därmed har alla strofer i biblioteket en manuskriptbild.
+
 ## 1.1.0 – färgfoton av handskrifterna
 
 - Manuskriptbilderna är nu färgfoton från handrit.is (Stofnun Árna Magnússonar í íslenskum fræðum) i stället för faksimilet från 1891. Institutet har meddelat att bilderna är fria för alla att använda och återpublicera. Strofmarkeringen följer varje blads egen textyta.

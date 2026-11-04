@@ -150,7 +150,7 @@ test('databasen: Völuspá har samma lager som Hávamál', { skip: !existsSync(d
   // Diplomatarisk text finns för alla strofer utom de tre som bara står i Hauksbók.
   assert.equal(covered.get('non', 'dipl').n, 63);
   // Bladen 1r–2v är kopplade, och 3r delas med Hávamál.
-  const f = db.prepare("SELECT DISTINCT f.name FROM stanza s JOIN folio f ON f.id = s.folio_id WHERE s.work_id = 'voluspa' ORDER BY f.sort").all().map(r => r.name);
+  const f = db.prepare("SELECT DISTINCT f.name FROM stanza s JOIN folio f ON f.id = s.folio_id WHERE s.work_id = 'voluspa' AND f.manuscript_id = 'GKS2365' ORDER BY f.sort").all().map(r => r.name);
   assert.deepEqual(f, ['1r', '1v', '2r', '2v', '3r']);
   // Översättarens namn hämtas per verk.
   const credit = db.prepare(
@@ -194,6 +194,14 @@ test('databasen: strofer utanför Codex Regius visas ur en annan handskrift', { 
   assert.equal(db.prepare(
     "SELECT count(*) AS n FROM stanza_region r JOIN stanza s ON s.id = r.stanza_id WHERE s.work_id = 'sigrdrifumal' AND s.number = 35",
   ).get().n, 2);
+  // Völuspá-stroferna som bara finns i Hauksbók.
+  const hauk = db.prepare(
+    `SELECT s.number, f.name FROM stanza s JOIN folio f ON f.id = s.folio_id
+     WHERE s.work_id = 'voluspa' AND f.manuscript_id = 'AM544' ORDER BY s.number`,
+  ).all().map(r => `${r.number}:${r.name}`);
+  assert.deepEqual(hauk, ['34:20v', '54:21r', '65:21r']);
+  // Alla strofer i biblioteket har nu en bild.
+  assert.equal(db.prepare('SELECT count(*) AS n FROM stanza WHERE folio_id IS NULL').get().n, 0);
 });
 
 test('runor: kortkvistrunor och äldre futhark', () => {

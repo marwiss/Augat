@@ -1,6 +1,6 @@
 {
   "name": "augat",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Augat – read the Poetic Edda stanza by stanza: manuscript, Old Norse, runes and translations in six languages (vanilla JS, SQLite in the browser).",
   "author": "Martin",
