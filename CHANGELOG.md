@@ -7,6 +7,7 @@ Versionsnumren följer [semantisk versionshantering](https://semver.org/lang/sv/
 - När man markerar ett tema i en dikts översikt visas de berörda strofernas nummer direkt under temaknapparna. Efter en knapp sekund rullar sidan till den första markerade strofen, om man inte själv har börjat scrolla.
 - Markerade strofer framhävs med färgad bakgrund, kant och en kort glöd. Övriga strofer och avsnitt utan träffar tonas ned.
 - En fast ruta nere till höger bläddrar mellan de markerade stroferna och tar bort markeringen.
+- Automatisk publicering: en systemd-timer på servern hämtar varje ny release från GitHub och lägger ut den (`tools/server/`, se `docs/drift.md`).
 
 ## 1.1.1 – alla strofer har bild
 

@@ -1,0 +1,12 @@
+# Kontrollerar var tionde minut om det finns en ny Augat-release (GitHub tillåter 60 anrop i timmen utan inloggning).
+[Unit]
+Description=Augat: leta efter en ny release var tionde minut
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+RandomizedDelaySec=60
+Persistent=true
+
+[Install]
+WantedBy=timers.target

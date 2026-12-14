@@ -47,6 +47,39 @@ Webbplatsen ska så småningom ligga på Azure. `build-site.mjs` skriver redan i
 
 ## Egen server
 
+### Automatisk publicering från GitHub
+
+Servern kan själv hämta varje ny release. Då är en publicering detsamma som en release: pusha taggen `vX.Y.Z`, så bygger GitHub zip-filen och servern lägger ut den inom ungefär tio minuter. Servern behöver bara kunna nå GitHub över HTTPS. Inga nycklar eller lösenord behövs, eftersom förrådet är publikt, och ingen utifrån behöver kunna logga in på servern.
+
+Filerna ligger i `tools/server/`:
+
+| Fil | Vad |
+|---|---|
+| `augat-update.sh` | frågar GitHub efter den senaste releasen, packar upp den och byter webbplatsen |
+| `augat-update.service`, `augat-update.timer` | systemd kör skriptet var tionde minut som användaren `augat` |
+| `install.sh` | installerar allt ovan |
+
+Katalogerna på servern:
+- `/var/www/augat/releases/vX.Y.Z/`: en uppackad version per release. De tre senaste sparas.
+- `/var/www/augat/current`: en länk till den version som visas. Länken byts i ett enda steg, så besökarna ser aldrig en halvt uppackad webbplats.
+
+Skriptet kontrollerar zip-filens kontrollsumma mot den som GitHub anger, och att `index.html`, `sw.js` och `db/augat.sqlite` finns, innan webbplatsen byts.
+
+**Installation** (en gång, på servern):
+1. Kopiera `tools/server/` till servern och kör `sudo sh install.sh` i den katalogen. Skriptet hämtar den senaste releasen direkt.
+2. Peka webbplatsens rot på `/var/www/augat/current`:
+   - nginx: `root /var/www/augat/current;` (nginx följer länkar som standard);
+   - Apache: `DocumentRoot /var/www/augat/current` med `Options FollowSymLinks` och `AllowOverride FileInfo Indexes` för `/var/www/augat`.
+3. Ladda om webbservern (`sudo systemctl reload nginx` eller `apache2`).
+
+**Drift:**
+- Senaste körningarna: `journalctl -u augat-update.service -n 20`.
+- Hämta direkt i stället för att vänta: `sudo systemctl start augat-update.service`.
+- Gå tillbaka till en äldre version: `cd /var/www/augat && sudo -u augat ln -sfn releases/v1.1.1 current.new && sudo -u augat mv -T current.new current`. Nästa körning byter tillbaka till den senaste releasen, så stoppa timern först (`sudo systemctl stop augat-update.timer`) om den äldre versionen ska ligga kvar.
+- Bara fullständiga releaser räknas. Utkast och förhandsversioner (pre-release) på GitHub publiceras inte.
+
+### Filtyper, cachning och säkerhet
+
 Det enda som krävs är att filerna serveras med rätt filtyper. Följande rekommenderas också:
 - **Filtyper:** `.wasm` som `application/wasm`, `.sqlite` som `application/vnd.sqlite3`, `.webmanifest` som `application/manifest+json`, `.mjs`/`.js` som `text/javascript`.
 - **Komprimering:** gzip eller brotli för `html js css svg wasm sqlite`. Databasen krymper till ungefär en tredjedel.
@@ -130,7 +163,7 @@ Databasen laddas ned i sin helhet vid första besöket och sparas sedan för off
 
 1. Ändra i databasen med verktygen (se [utveckling.md](utveckling.md)).
 2. Kör `node tools/derive.mjs` och testerna.
-3. Kör `node tools/build-site.mjs`.
-4. Ladda upp dist/ till servern.
+3. Höj versionen, gör commit och pusha `main` och taggen `vX.Y.Z`. Med den automatiska publiceringen (se ovan) hämtar servern den nya releasen själv.
+4. Utan automatisk publicering: kör `node tools/build-site.mjs` och ladda upp dist/ till servern.
 
 Användarnas egna data (bokmärken, anteckningar, granskning, inspelningar) ligger i deras webbläsare och påverkas inte.
