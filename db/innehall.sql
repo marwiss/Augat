@@ -1,9 +1,9 @@
 -- Augat: innehållet (källtabellerna i db/augat.sqlite), skrivet av tools/export-content.mjs.
--- 2026-11-04T13:18:20.101Z
+-- 2026-12-14T22:12:22.514Z
 BEGIN;
 
 -- meta
-INSERT INTO meta (key, value) VALUES ('derived_at', '2026-11-04T13:18:18.176Z');
+INSERT INTO meta (key, value) VALUES ('derived_at', '2026-12-14T22:12:21.116Z');
 INSERT INTO meta (key, value) VALUES ('migrated_from_files', '2026-10-30T09:05:17.558Z');
 INSERT INTO meta (key, value) VALUES ('schema_version', '10');
 
@@ -130963,12 +130963,36 @@ INSERT INTO ui_text (key, lang, text) VALUES ('notFound.title', 'fo', 'Ikki funn
 INSERT INTO ui_text (key, lang, text) VALUES ('notFound.title', 'is', 'Fannst ekki');
 INSERT INTO ui_text (key, lang, text) VALUES ('notFound.title', 'no', 'Ikke funnet');
 INSERT INTO ui_text (key, lang, text) VALUES ('notFound.title', 'sv', 'Hittades inte');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.clearTheme', 'da', 'Fjern fremhævningen');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.clearTheme', 'en', 'Clear the highlighting');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.clearTheme', 'fo', 'Tak dráttmerkingina burtur');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.clearTheme', 'is', 'Fjarlægja auðkenningu');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.clearTheme', 'no', 'Fjern fremhevingen');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.clearTheme', 'sv', 'Ta bort markeringen');
 INSERT INTO ui_text (key, lang, text) VALUES ('overview.markTheme', 'da', 'Fremhæv tema: ');
 INSERT INTO ui_text (key, lang, text) VALUES ('overview.markTheme', 'en', 'Highlight theme: ');
 INSERT INTO ui_text (key, lang, text) VALUES ('overview.markTheme', 'fo', 'Dráttmerk evni: ');
 INSERT INTO ui_text (key, lang, text) VALUES ('overview.markTheme', 'is', 'Auðkenna efnisflokk: ');
 INSERT INTO ui_text (key, lang, text) VALUES ('overview.markTheme', 'no', 'Fremhev tema: ');
 INSERT INTO ui_text (key, lang, text) VALUES ('overview.markTheme', 'sv', 'Markera tema: ');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.nextMatch', 'da', 'Næste fremhævede strofe');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.nextMatch', 'en', 'Next highlighted stanza');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.nextMatch', 'fo', 'Næsta dráttmerkta ørindi');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.nextMatch', 'is', 'Næsta auðkennda erindi');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.nextMatch', 'no', 'Neste fremhevede strofe');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.nextMatch', 'sv', 'Nästa markerade strof');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.prevMatch', 'da', 'Forrige fremhævede strofe');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.prevMatch', 'en', 'Previous highlighted stanza');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.prevMatch', 'fo', 'Undanfarna dráttmerkta ørindi');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.prevMatch', 'is', 'Fyrra auðkennda erindi');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.prevMatch', 'no', 'Forrige fremhevede strofe');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.prevMatch', 'sv', 'Föregående markerade strof');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.themeHits', 'da', '{n|strofe|strofer} med temaet:');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.themeHits', 'en', '{n|stanza|stanzas} with this theme:');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.themeHits', 'fo', '{n|ørindi|ørindi} við hesum evni:');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.themeHits', 'is', '{n|erindi|erindi} í þessum efnisflokki:');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.themeHits', 'no', '{n|strofe|strofer} med temaet:');
+INSERT INTO ui_text (key, lang, text) VALUES ('overview.themeHits', 'sv', '{n|strof|strofer} med temat:');
 INSERT INTO ui_text (key, lang, text) VALUES ('overview.toc', 'da', 'Indhold');
 INSERT INTO ui_text (key, lang, text) VALUES ('overview.toc', 'en', 'Contents');
 INSERT INTO ui_text (key, lang, text) VALUES ('overview.toc', 'fo', 'Innihald');

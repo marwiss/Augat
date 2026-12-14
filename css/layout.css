@@ -114,8 +114,36 @@ main:focus, main:focus-visible { outline: none; }
 .theme-chip:hover, .theme-chip.active { border-color: var(--accent); color: var(--accent); }
 .theme-chip.active { background: var(--accent-soft); }
 .theme-chip .count { font-size: 0.75em; color: var(--muted); }
-.overview.filtering .stanza-card { opacity: 0.35; }
-.overview.filtering .stanza-card.match { opacity: 1; border-color: var(--accent); }
+.theme-result { display: flex; flex-wrap: wrap; gap: 0.3rem 0.7rem; align-items: baseline; margin: 0 0 0.5rem; font-size: 0.95rem; }
+.theme-result:empty { display: none; }
+.theme-result a { font-weight: 700; }
+/* Temamarkering: träffarna får accentfärgad bakgrund och kant, övriga strofer och avsnitt utan träffar tonas ned. */
+.overview .stanza-card { transition: opacity 0.25s, background-color 0.25s, box-shadow 0.25s; }
+.overview.filtering .stanza-card { opacity: 0.25; }
+.overview.filtering .stanza-card.match {
+  opacity: 1; background: var(--accent-soft); border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 2px 10px rgb(0 0 0 / 0.25);
+}
+.overview.filtering .stanza-card.match .trans { color: var(--text); }
+.overview.filtering :is(.group, .subgroup):not(.has-match) > :is(h2, h3, .group-desc) { opacity: 0.4; }
+.overview .stanza-card.arrive { animation: arrive 1.6s ease-out; }
+@keyframes arrive {
+  0%, 40% { box-shadow: 0 0 0 4px var(--accent), 0 0 18px 6px var(--accent); }
+  100% { box-shadow: 0 0 0 1px var(--accent), 0 2px 10px rgb(0 0 0 / 0.25); }
+}
+.theme-nav {
+  position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 4;
+  display: flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.45rem 0.35rem 0.5rem;
+  background: var(--surface); border: 1px solid var(--accent); border-radius: 999px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.3); font-size: 0.9rem;
+}
+.theme-nav[hidden] { display: none; }
+.theme-nav .icon-btn { font-size: 1.3rem; line-height: 1; }
+.theme-nav-pos { padding: 0 0.3rem; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .overview .stanza-card { transition: none; }
+  .overview .stanza-card.arrive { animation: none; }
+}
 .theme-list { display: grid; gap: 0.6rem; }
 .lemma-tr { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.8rem; margin: 0 0 0.8rem; }
 .lemma-tr dt { color: var(--muted); }
